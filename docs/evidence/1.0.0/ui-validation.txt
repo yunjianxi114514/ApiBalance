@@ -1,0 +1,18 @@
+[fresh] status='未查询' amount='¥ --' detail='保存 API 密钥后即可查询余额' updated='尚未查询' etKey='sk-...' btnRefresh='刷新余额' btnSave='保存并查询' clear=None clear_enabled=False
+[refresh_without_key] status='未查询' amount='¥ --' detail='请先填写 API 密钥并点击「保存并查询」。' updated='尚未查询' etKey='sk-...' btnRefresh='刷新余额' btnSave='保存并查询' clear=None clear_enabled=False
+[empty_save] status='未查询' amount='¥ --' detail='请输入 API 密钥。' updated='尚未查询' etKey='sk-...' btnRefresh='刷新余额' btnSave='保存并查询' clear=None clear_enabled=False
+[seven_chars] status='未查询' amount='¥ --' detail='API 密钥长度应为 8–512 个字符。' updated='尚未查询' etKey='•••••••' btnRefresh='刷新余额' btnSave='保存并查询' clear=None clear_enabled=False
+[internal_space] status='未查询' amount='¥ --' detail='API 密钥只能包含可见英文字符，请检查空格或换行。' updated='尚未查询' etKey='•••••••••' btnRefresh='刷新余额' btnSave='保存并查询' clear=None clear_enabled=False
+[eight_chars_saved_401] status='未查询' amount='¥ --' detail='API 密钥无效或已失效，请检查后重试。' updated='尚未查询' etKey='••••••••' btnRefresh='刷新余额' btnSave='保存并查询' clear='清除本机已保存的密钥' clear_enabled=True
+prefs: /data/data/com.apibalance.app/shared_prefs/balance_state.xml 65
+
+/data/data/com.apibalance.app/shared_prefs/secure_credentials.xml 159
+[refresh_after_edit] status='未查询' amount='¥ --' detail='密钥有修改，请先点击「保存并查询」。' updated='尚未查询' etKey='•••••••••' btnRefresh='刷新余额' btnSave='保存并查询' clear='清除本机已保存的密钥' clear_enabled=True
+[restart_restores_saved] status='未查询' amount='¥ --' detail='API 密钥无效或已失效，请检查后重试。' updated='尚未查询' etKey='••••••••' btnRefresh='刷新余额' btnSave='保存并查询' clear='清除本机已保存的密钥' clear_enabled=True
+dialog_cancel_node: True dialog_clear_node: True
+[after_cancel_clear] status='未查询' amount='¥ --' detail='API 密钥无效或已失效，请检查后重试。' updated='尚未查询' etKey='••••••••' btnRefresh='刷新余额' btnSave='保存并查询' clear='清除本机已保存的密钥' clear_enabled=True
+[after_confirm_clear] status='未查询' amount='¥ --' detail='保存 API 密钥后即可查询余额' updated='尚未查询' etKey='sk-...' btnRefresh='刷新余额' btnSave='保存并查询' clear=None clear_enabled=False
+prefs: /data/data/com.apibalance.app/shared_prefs/balance_state.xml 65
+
+/data/data/com.apibalance.app/shared_prefs/secure_credentials.xml 65
+done

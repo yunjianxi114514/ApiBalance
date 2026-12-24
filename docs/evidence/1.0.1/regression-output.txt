@@ -1,0 +1,29 @@
+[fresh] {"tvStatus": "未查询", "tvAmount": "¥ --", "tvDetail": "保存 API 密钥后即可查询余额", "tvUpdated": "尚未查询", "btnRefresh": "刷新余额", "btnSave": "保存并查询", "btnClear": null, "etKey": "sk-..."}
+[saved-with-401] {"tvStatus": "未查询", "tvAmount": "¥ --", "tvDetail": "API 密钥无效或已失效，请检查后重试。", "tvUpdated": "尚未查询", "btnRefresh": "刷新余额", "btnSave": "保存并查询", "btnClear": "清除本机已保存的密钥", "etKey": "••••••••••••••••••••"}
+[ok-after-fix] {"tvStatus": "可调用", "tvAmount": "¥ 88.88", "tvDetail": "充值 ¥ 80.00   ·   赠送 ¥ 8.88", "tvUpdated": "更新于 12月25日 04:47", "btnRefresh": "刷新余额", "btnSave": "保存并查询", "btnClear": "清除本机已保存的密钥", "etKey": "••••••••••••••••••••"}
+PREF_AFTER_SUCCESS: {'balance_state.xml': 575, 'secure_credentials.xml': 179} balance_has_plain_amount= False balance_has_plain_json= False secret_has_plain_key= False cache_has_salt= True
+[401-after-success] {"tvStatus": "上次结果", "tvAmount": "¥ 88.88", "tvDetail": "API 密钥无效或已失效，请检查后重试。 已保留上次查询结果。", "tvUpdated": "更新于 12月25日 04:47", "btnRefresh": "刷新余额", "btnSave": "保存并查询", "btnClear": "清除本机已保存的密钥", "etKey": "••••••••••••••••••••"}
+[attack-exp_intmax] {"tvStatus": "上次结果", "tvAmount": "¥ 88.88", "tvDetail": "服务返回的数据无法识别，请稍后重试。 已保留上次查询结果。", "tvUpdated": "更新于 12月25日 04:47", "btnRefresh": "刷新余额", "btnSave": "保存并查询", "btnClear": "清除本机已保存的密钥", "etKey": "••••••••••••••••••••"}
+  exp_intmax: alive=True elapsed_for_tap_plus_dump=5.9s
+[attack-exp_big] {"tvStatus": "上次结果", "tvAmount": "¥ 88.88", "tvDetail": "服务返回的数据无法识别，请稍后重试。 已保留上次查询结果。", "tvUpdated": "更新于 12月25日 04:47", "btnRefresh": "刷新余额", "btnSave": "保存并查询", "btnClear": "清除本机已保存的密钥", "etKey": "••••••••••••••••••••"}
+  exp_big: alive=True elapsed_for_tap_plus_dump=5.9s
+[attack-currency_long] {"tvStatus": "上次结果", "tvAmount": "¥ 88.88", "tvDetail": "服务返回的数据无法识别，请稍后重试。 已保留上次查询结果。", "tvUpdated": "更新于 12月25日 04:47", "btnRefresh": "刷新余额", "btnSave": "保存并查询", "btnClear": "清除本机已保存的密钥", "etKey": "••••••••••••••••••••"}
+  currency_long: alive=True elapsed_for_tap_plus_dump=5.9s
+[attack-currency_symbol] {"tvStatus": "上次结果", "tvAmount": "¥ 88.88", "tvDetail": "服务返回的数据无法识别，请稍后重试。 已保留上次查询结果。", "tvUpdated": "更新于 12月25日 04:47", "btnRefresh": "刷新余额", "btnSave": "保存并查询", "btnClear": "清除本机已保存的密钥", "etKey": "••••••••••••••••••••"}
+  currency_symbol: alive=True elapsed_for_tap_plus_dump=5.9s
+[attack-too_many] {"tvStatus": "上次结果", "tvAmount": "¥ 88.88", "tvDetail": "服务返回的数据无法识别，请稍后重试。 已保留上次查询结果。", "tvUpdated": "更新于 12月25日 04:47", "btnRefresh": "刷新余额", "btnSave": "保存并查询", "btnClear": "清除本机已保存的密钥", "etKey": "••••••••••••••••••••"}
+  too_many: alive=True elapsed_for_tap_plus_dump=5.9s
+[attack-negative] {"tvStatus": "上次结果", "tvAmount": "¥ 88.88", "tvDetail": "服务返回的数据无法识别，请稍后重试。 已保留上次查询结果。", "tvUpdated": "更新于 12月25日 04:47", "btnRefresh": "刷新余额", "btnSave": "保存并查询", "btnClear": "清除本机已保存的密钥", "etKey": "••••••••••••••••••••"}
+  negative: alive=True elapsed_for_tap_plus_dump=5.9s
+[attack-huge_digits] {"tvStatus": "上次结果", "tvAmount": "¥ 88.88", "tvDetail": "服务返回的数据无法识别，请稍后重试。 已保留上次查询结果。", "tvUpdated": "更新于 12月25日 04:47", "btnRefresh": "刷新余额", "btnSave": "保存并查询", "btnClear": "清除本机已保存的密钥", "etKey": "••••••••••••••••••••"}
+  huge_digits: alive=True elapsed_for_tap_plus_dump=5.9s
+[attack-frac13] {"tvStatus": "上次结果", "tvAmount": "¥ 88.88", "tvDetail": "服务返回的数据无法识别，请稍后重试。 已保留上次查询结果。", "tvUpdated": "更新于 12月25日 04:47", "btnRefresh": "刷新余额", "btnSave": "保存并查询", "btnClear": "清除本机已保存的密钥", "etKey": "••••••••••••••••••••"}
+  frac13: alive=True elapsed_for_tap_plus_dump=5.9s
+[attack-digits25] {"tvStatus": "上次结果", "tvAmount": "¥ 88.88", "tvDetail": "服务返回的数据无法识别，请稍后重试。 已保留上次查询结果。", "tvUpdated": "更新于 12月25日 04:47", "btnRefresh": "刷新余额", "btnSave": "保存并查询", "btnClear": "清除本机已保存的密钥", "etKey": "••••••••••••••••••••"}
+  digits25: alive=True elapsed_for_tap_plus_dump=5.9s
+[ok_boundary] {"tvStatus": "可调用", "tvAmount": "¥ 123456789012345678901234.12", "tvDetail": "充值 ¥ 0.00   ·   赠送 ¥ 0.00", "tvUpdated": "更新于 12月25日 04:48", "btnRefresh": "刷新余额", "btnSave": "保存并查询", "btnClear": "清除本机已保存的密钥", "etKey": "••••••••••••••••••••"}
+[ok_32_entries] {"tvStatus": "可调用", "tvAmount": "$ 1.00", "tvDetail": "充值 $ 1.00   ·   赠送 $ 0.00\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）\n另有 $ 1.00（充值 $ 1.00，赠送 $ 0.00）", "tvUpdated": "更新于 12月25日 04:48", "btnRefresh": "刷新余额", "btnSave": null, "btnClear": null, "etKey": null}
+[recovered-after-attacks] {"tvStatus": "可调用", "tvAmount": "¥ 88.88", "tvDetail": "充值 ¥ 80.00   ·   赠送 ¥ 8.88", "tvUpdated": "更新于 12月25日 04:48", "btnRefresh": "刷新余额", "btnSave": "保存并查询", "btnClear": "清除本机已保存的密钥", "etKey": "••••••••••••••••••••"}
+[cold-start-with-encrypted-cache] {"tvStatus": "上次结果", "tvAmount": "¥ 88.88", "tvDetail": "API 密钥无效或已失效，请检查后重试。 已保留上次查询结果。", "tvUpdated": "更新于 12月25日 04:48", "btnRefresh": "刷新余额", "btnSave": "保存并查询", "btnClear": "清除本机已保存的密钥", "etKey": "••••••••••••••••••••"}
+PREF_AFTER_RESTART: {'balance_state.xml': 575, 'secure_credentials.xml': 179} balance_has_plain_amount= False balance_has_plain_json= False
+RESULT: ALL REGRESSION ASSERTIONS PASSED

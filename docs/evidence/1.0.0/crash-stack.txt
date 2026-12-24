@@ -1,0 +1,23 @@
+测试条件：审计副本将余额接口指向本地模拟端点；响应体为
+{"is_available":true,"balance_infos":[{"currency":"CNY","total_balance":"1e2147483647","granted_balance":"0.00","topped_up_balance":"0.00"}]}
+
+进程 pid 从 7455 变为空，logcat：
+
+12-25 04:32:01.767 E/AndroidRuntime( 7455): FATAL EXCEPTION: main
+12-25 04:32:01.767 E/AndroidRuntime( 7455): Process: com.apibalance.app, PID: 7455
+12-25 04:32:01.767 E/AndroidRuntime( 7455): java.lang.ArithmeticException: Underflow
+12-25 04:32:01.767 E/AndroidRuntime( 7455):   at java.math.BigDecimal.checkScale(BigDecimal.java:4430)
+12-25 04:32:01.767 E/AndroidRuntime( 7455):   at java.math.BigDecimal.setScale(BigDecimal.java:2938)
+12-25 04:32:01.767 E/AndroidRuntime( 7455):   at java.math.BigDecimal.setScale(BigDecimal.java:2882)
+12-25 04:32:01.767 E/AndroidRuntime( 7455):   at com.apibalance.app.MainActivity.formatAmount(MainActivity.java:485)
+12-25 04:32:01.767 E/AndroidRuntime( 7455):   at com.apibalance.app.MainActivity.renderAmount(MainActivity.java:391)
+12-25 04:32:01.767 E/AndroidRuntime( 7455):   at com.apibalance.app.MainActivity.renderBalance(MainActivity.java:358)
+12-25 04:32:01.767 E/AndroidRuntime( 7455):   at com.apibalance.app.MainActivity.lambda$startQuery$7(MainActivity.java:254)
+12-25 04:32:01.767 E/AndroidRuntime( 7455):   at android.os.Handler.handleCallback(Handler.java:991)
+12-25 04:32:01.767 E/AndroidRuntime( 7455):   at android.os.Looper.loopOnce(Looper.java:232)
+12-25 04:32:01.767 E/AndroidRuntime( 7455):   at android.os.Looper.loop(Looper.java:317)
+12-25 04:32:01.767 E/AndroidRuntime( 7455):   at android.app.ActivityThread.main(ActivityThread.java:8971)
+12-25 04:32:01.878 I/ActivityManager( 836): Process com.apibalance.app (pid 7455) has died: fg TOP
+
+说明：这里的行号是 APK 内 debug info 对应的原始源码行号；JADX 反编译文件里
+formatAmount 对应约 259-261 行，renderAmount 约 558-574 行，renderBalance 约 576-626 行。

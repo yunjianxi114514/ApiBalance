@@ -1,0 +1,587 @@
+[
+  {
+    "suite": "balance",
+    "case": "bal_invalid_json",
+    "seconds": 7.82,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:33",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_empty_body",
+    "seconds": 7.78,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:33",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_wrong_types",
+    "seconds": 7.78,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:33",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_missing_infos",
+    "seconds": 7.77,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:33",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_infos_object",
+    "seconds": 7.74,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:33",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_infos_null",
+    "seconds": 7.77,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:33",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_33_entries",
+    "seconds": 7.78,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:33",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_32_entries",
+    "seconds": 7.75,
+    "amount": "¥ 1.00",
+    "status": "Available",
+    "detail": "Topped up ¥ 1.00 · Granted ¥ 0.50\nAlso AB 2.00 (topped up AB 2.00, granted AB 0.50)\nAlso AC 3.00 (topped up AC 3.00, granted AC 0.50)\nAlso AD 4.00 (topped up AD 4.00, granted AD 0.50)\nAlso AE 5.00 (topped up AE 5.00, granted AE 0.50)\nAlso AF 6.00 (topped up AF 6.00, granted AF 0.50)\nAlso AG 7.00 (topped up AG 7.00, granted AG 0.50)\nAlso AH 8.00 (topped up AH 8.00, granted AH 0.50)\nAlso AI 9.00 (topped up AI 9.00, granted AI 0.50)\nAlso AJ 10.00 (topped up AJ 10.00, granted AJ 0.50)\nAlso AK 11.00 (topped up AK 11.00, granted AK 0.50)\nAlso AL 12.00 (topped up AL 12.00, granted AL 0.50)\nAlso AM 13.00 (topped up AM 13.00, granted AM 0.50)\nAlso AN 14.00 (topped up AN 14.00, granted AN 0.50)\nAlso AO 15.00 (topped up AO 15.00, granted AO 0.50)\nAlso AP 16.00 (topped up AP 16.00, granted AP 0.50)\nAlso AQ 17.00 (topped up AQ 17.00, granted AQ 0.50)\nAlso AR 18.00 (topped up AR 18.00, granted AR 0.50)\nAlso AS 19.00 (topped up AS 19.00, granted AS 0.50)\nAlso AT 20.00 (topped up AT 20.00, granted AT 0.50)\nAlso AU 21.00 (topped up AU 21.00, granted AU 0.50)\nAlso AV 22.00 (topped up AV 22.00, granted AV 0.50)\nAlso AW 23.00 (topped up AW 23.00, granted AW 0.50)\nAlso AX 24.00 (topped up AX 24.00, granted AX 0.50)\nAlso AY 25.00 (topped up AY 25.00, granted AY 0.50)\nAlso AZ 26.00 (topped up AZ 26.00, granted AZ 0.50)\nAlso BA 27.00 (topped up BA 27.00, granted BA 0.50)\nAlso BB 28.00 (topped up BB 28.00, granted BB 0.50)\nAlso BC 29.00 (topped up BC 29.00, granted BC 0.50)\nAlso BD 30.00 (topped up BD 30.00, granted BD 0.50)\nAlso BE 31.00 (topped up BE 31.00, granted BE 0.50)\nAlso BF 32.00 (topped up BF 32.00, granted BF 0.50)",
+    "updated": "Updated Dec 25, 18:35",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_currency_bad",
+    "seconds": 7.75,
+    "amount": "¥ 1.00",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:35",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_currency_long",
+    "seconds": 7.75,
+    "amount": "¥ 1.00",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:35",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_currency_empty",
+    "seconds": 7.76,
+    "amount": "¥ 1.00",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:35",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_currency_lower",
+    "seconds": 7.76,
+    "amount": "¥ 1.00",
+    "status": "Available",
+    "detail": "Topped up ¥ 0.00 · Granted ¥ 0.00",
+    "updated": "Updated Dec 25, 18:36",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_currency_unicode",
+    "seconds": 7.77,
+    "amount": "¥ 1.00",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:36",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_total_exp",
+    "seconds": 7.8,
+    "amount": "¥ 1.00",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:36",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_total_negative",
+    "seconds": 7.75,
+    "amount": "¥ 1.00",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:36",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_total_plus",
+    "seconds": 7.79,
+    "amount": "¥ 1.00",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:36",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_total_nan",
+    "seconds": 7.77,
+    "amount": "¥ 1.00",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:36",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_total_25digits",
+    "seconds": 7.77,
+    "amount": "¥ 1.00",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:36",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_total_13decimals",
+    "seconds": 7.79,
+    "amount": "¥ 1.00",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:36",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_total_24_12",
+    "seconds": 7.76,
+    "amount": "¥ 123456789012345678901234.12",
+    "status": "Available",
+    "detail": "Topped up ¥ 0.00 · Granted ¥ 0.00",
+    "updated": "Updated Dec 25, 18:38",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_total_number",
+    "seconds": 7.76,
+    "amount": "¥ 88.88",
+    "status": "Available",
+    "detail": "Topped up ¥ 0.00 · Granted ¥ 0.00",
+    "updated": "Updated Dec 25, 18:38",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_total_null",
+    "seconds": 7.75,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:38",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_missing_total",
+    "seconds": 7.74,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:38",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_total_space",
+    "seconds": 7.75,
+    "amount": "¥ 88.88",
+    "status": "Available",
+    "detail": "Topped up ¥ 80.00 · Granted ¥ 8.88",
+    "updated": "Updated Dec 25, 18:39",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_oversized",
+    "seconds": 7.76,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "The response was too large; reading stopped. Previous result kept.",
+    "updated": "Updated Dec 25, 18:39",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_deep_nesting",
+    "seconds": 7.81,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "Check failed. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:39",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_html",
+    "seconds": 7.77,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:39",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_invalid_utf8",
+    "seconds": 7.78,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "The service returned unrecognized data. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:39",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_401",
+    "seconds": 7.78,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "The API key is invalid or expired. Check it and try again. Previous result kept.",
+    "updated": "Updated Dec 25, 18:39",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_402",
+    "seconds": 7.79,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "Insufficient account balance for API calls. Previous result kept.",
+    "updated": "Updated Dec 25, 18:39",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_403",
+    "seconds": 7.78,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "Not allowed to read this balance. Check which account owns the key. Previous result kept.",
+    "updated": "Updated Dec 25, 18:39",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_404",
+    "seconds": 7.8,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "Balance endpoint not found. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:39",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_429",
+    "seconds": 7.74,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "Too many requests. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:39",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_500",
+    "seconds": 7.76,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "DeepSeek service is temporarily unavailable. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:39",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_503",
+    "seconds": 7.81,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "DeepSeek service is temporarily unavailable. Please try again later. Previous result kept.",
+    "updated": "Updated Dec 25, 18:39",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_204",
+    "seconds": 7.76,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "Request failed (HTTP 204). Previous result kept.",
+    "updated": "Updated Dec 25, 18:39",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_redirect_302",
+    "seconds": 7.8,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "The API returned a redirect. The request was stopped. Previous result kept.",
+    "updated": "Updated Dec 25, 18:39",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_close",
+    "seconds": 7.8,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "Network request failed. Check your connection and try again. Previous result kept.",
+    "updated": "Updated Dec 25, 18:39",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  },
+  {
+    "suite": "balance",
+    "case": "bal_timeout",
+    "seconds": 22.83,
+    "amount": "¥ 88.88",
+    "status": "Last result",
+    "detail": "Request timed out. Check your network and try again. Previous result kept.",
+    "updated": "Updated Dec 25, 18:39",
+    "counts_delta": {
+      "/user/balance": 1
+    },
+    "should_not_follow": 0,
+    "pid": "3006",
+    "alive": true
+  }
+]

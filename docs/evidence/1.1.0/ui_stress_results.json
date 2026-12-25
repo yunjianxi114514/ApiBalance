@@ -1,0 +1,68 @@
+[
+  {
+    "case": "rapid_balance_refresh_12_taps",
+    "seconds": 6.97,
+    "counts": {
+      "/user/balance": 1
+    },
+    "amount": "¥ 88.88",
+    "status": "Available",
+    "detail": "Topped up ¥ 80.00 · Granted ¥ 8.88",
+    "alive": true
+  },
+  {
+    "case": "rapid_usage_refresh_12_taps",
+    "seconds": 21.18,
+    "counts": {
+      "/api/v0/usage/by_api_key/amount": 1,
+      "/api/v0/usage/by_api_key/cost": 1,
+      "/api/v0/users/get_user_summary": 1
+    },
+    "usage": {
+      "tvUsageCost": "¥ 1.68",
+      "tvUsageRequests": "1,234",
+      "tvUsageTokens": "5,678,901",
+      "tvUsageLifetime": "Lifetime spend ¥ 12.84",
+      "tvUsageBreakdownTitle": "By call type",
+      "tvUsageBreakdown": "deepseek-flash · 1,200 requests · 5,678,901 tokens\ntool-search · 30 requests\ntool-fetch · 4 requests",
+      "tvUsageStatus": null,
+      "tvUsageUpdated": "Updated Dec 25, 19:08",
+      "btnUsageRefresh_enabled": true,
+      "btnUsageRefresh_text": "Refresh usage"
+    },
+    "alive": true
+  },
+  {
+    "case": "rapid_language_toggle_10_taps",
+    "titles": [
+      "API Balance & Usage",
+      "DeepSeek Open Platform · Read-only",
+      "中文"
+    ],
+    "settle_seconds_after_last_tap": 2.35,
+    "title_zh": false,
+    "title_en": true,
+    "alive": true
+  },
+  {
+    "case": "usage_token_15_chars",
+    "status": "Platform token length looks wrong. Please check it and retry.",
+    "alive": true
+  },
+  {
+    "case": "usage_token_16_chars",
+    "usage": {
+      "tvUsageCost": "¥ 1.68",
+      "tvUsageRequests": "1,234",
+      "tvUsageTokens": "5,678,901",
+      "tvUsageLifetime": "Lifetime spend ¥ 12.84",
+      "tvUsageBreakdownTitle": "By call type",
+      "tvUsageBreakdown": "deepseek-flash · 1,200 requests · 5,678,901 tokens\ntool-search · 30 requests\ntool-fetch · 4 requests",
+      "tvUsageStatus": null,
+      "tvUsageUpdated": "Updated Dec 25, 19:09",
+      "btnUsageRefresh_enabled": true,
+      "btnUsageRefresh_text": "Refresh usage"
+    },
+    "alive": true
+  }
+]

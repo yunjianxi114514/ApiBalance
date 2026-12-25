@@ -1,3 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">API 余额</string>
+    <string name="app_name">API 余额与用量</string>
+    <string name="header_subtitle">DeepSeek 开放平台 · 只读查询</string>
+    <string name="language_toggle">EN</string>
+    <string name="language_switch_desc">切换到英语</string>
+
+    <string name="balance_label">可用余额</string>
+    <string name="status_unqueried">未查询</string>
+    <string name="status_stale">上次结果</string>
+    <string name="status_available">可调用</string>
+    <string name="status_insufficient">余额不足</string>
+    <string name="balance_intro">保存 API 密钥后即可查询余额</string>
+    <string name="amount_placeholder">¥ --</string>
+    <string name="updated_at">更新于 %1$s</string>
+    <string name="not_checked">尚未查询</string>
+    <string name="refresh_balance">刷新余额</string>
+    <string name="refreshing">查询中…</string>
+    <string name="key_title">API 密钥</string>
+    <string name="key_description">使用 Android Keystore 加密保存在本机，查询时仅发送至 api.deepseek.com。</string>
+    <string name="key_hint">sk-...</string>
+    <string name="save_and_query">保存并查询</string>
+    <string name="get_key_link">没有密钥？去 DeepSeek 开放平台获取 ›</string>
+    <string name="clear_key">清除本机已保存的密钥</string>
+    <string name="footer_note">只查询余额和官网用量，不调用模型，不产生模型费用。\n非 DeepSeek 官方应用，数据以开放平台为准。</string>
+
+    <string name="keep_previous_result">已保留上次查询结果。</string>
+    <string name="balance_no_entries">暂无余额明细</string>
+    <string name="balance_detail_no_entries">接口没有返回余额明细。</string>
+    <string name="balance_topped">充值 %1$s</string>
+    <string name="balance_granted">赠送 %1$s</string>
+    <string name="balance_pair">%1$s   ·   %2$s</string>
+    <string name="balance_other">另有 %1$s（充值 %2$s，赠送 %3$s）</string>
+
+    <string name="dialog_clear_title">清除本机密钥？</string>
+    <string name="dialog_clear_message">API 密钥和余额缓存会从本机删除。你在 DeepSeek 平台创建的密钥仍然有效。</string>
+    <string name="dialog_cancel">取消</string>
+    <string name="dialog_clear">清除</string>
+    <string name="err_open_key_page">无法打开浏览器，请手动访问 platform.deepseek.com 获取 API 密钥。</string>
+
+    <string name="validation_key_empty">请输入 API 密钥。</string>
+    <string name="validation_key_length">API 密钥长度应为 8–512 个字符。</string>
+    <string name="validation_key_chars">API 密钥只能包含可见英文字符，请检查空格或换行。</string>
+    <string name="err_key_not_saved">无法安全保存密钥（系统密钥库不可用），请重试。</string>
+    <string name="err_refresh_without_key">请先填写 API 密钥并点击「保存并查询」。</string>
+    <string name="err_key_modified">密钥有修改，请先点击「保存并查询」。</string>
+
+    <string name="err_unrecognized_data">服务返回的数据无法识别，请稍后重试。</string>
+    <string name="err_redirect">接口返回了重定向，已拒绝继续请求。</string>
+    <string name="err_balance_key_invalid">API 密钥无效或已失效，请检查后重试。</string>
+    <string name="err_balance_insufficient">账户余额不足，暂时无法调用 API。</string>
+    <string name="err_balance_forbidden">无权查询余额，请确认密钥所属账户。</string>
+    <string name="err_balance_not_found">余额接口不存在，请稍后重试。</string>
+    <string name="err_rate_limited">请求过于频繁，请稍后再试。</string>
+    <string name="err_service_unavailable">DeepSeek 服务暂时不可用，请稍后再试。</string>
+    <string name="err_http">查询失败（HTTP %1$d）。</string>
+    <string name="err_timeout">请求超时，请检查网络后重试。</string>
+    <string name="err_no_network">无法连接网络，请检查网络后重试。</string>
+    <string name="err_ssl">安全连接失败，请检查网络或系统时间。</string>
+    <string name="err_network">网络请求失败，请检查网络后重试。</string>
+    <string name="err_response_too_large">接口返回内容过大，已停止读取。</string>
+    <string name="err_generic_query">查询失败，请稍后重试。</string>
+
+    <string name="usage_title">用量信息</string>
+    <string name="usage_not_connected_short">未连接</string>
+    <string name="usage_not_connected">未连接平台用量。粘贴平台令牌后即可查询。</string>
+    <string name="usage_loading">正在查询用量…</string>
+    <string name="usage_period_label">时间范围</string>
+    <string-array name="usage_periods">
+        <item>今天</item>
+        <item>昨天</item>
+        <item>近 7 天</item>
+        <item>近 30 天</item>
+        <item>本月</item>
+        <item>上月</item>
+    </string-array>
+    <string name="usage_cost_label">消费金额</string>
+    <string name="usage_requests_label">API 请求次数</string>
+    <string name="usage_tokens_label">Tokens</string>
+    <string name="usage_lifetime">累计消费金额 %1$s</string>
+    <string name="usage_by_type">按调用类型</string>
+    <string name="usage_breakdown_line">%1$s  ·  %2$s 次请求  ·  %3$s Tokens</string>
+    <string name="usage_breakdown_requests_only">%1$s  ·  %2$s 次请求</string>
+    <string name="usage_no_data">所选时间范围内暂无用量。</string>
+    <string name="usage_data_note">数据可能有 5 分钟延迟 · 时间为 GMT+8 · 全部项目 / 全部 API Key</string>
+    <string name="usage_refresh">刷新用量</string>
+    <string name="usage_token_label">平台用量访问令牌（可选）</string>
+    <string name="usage_token_hint">粘贴 userToken</string>
+    <string name="usage_token_description">官网用量需要网页登录令牌（userToken），不能用 API Key 代替。填写后会加密保存在本机，仅用于查询用量。</string>
+    <string name="usage_save_token">保存并查询用量</string>
+    <string name="usage_disconnect">断开用量</string>
+    <string name="usage_open_official">打开官方用量页 ›</string>
+    <string name="usage_get_token">如何获取令牌？</string>
+    <string name="usage_help_title">如何获取平台用量令牌</string>
+    <string name="usage_help_body">1. 在电脑浏览器打开 platform.deepseek.com/usage 并登录。\n2. 按 F12 打开开发者工具，切换到 Console（控制台）。\n3. 粘贴并回车执行：\nJSON.parse(localStorage.getItem(\"userToken\")).value\n4. 复制输出的长字符串，回到本应用粘贴并点「保存并查询用量」。\n\n平台用量接口不是公开 API；令牌仅保存在本机并按你的账户权限查询。</string>
+    <string name="usage_help_copy">复制获取命令</string>
+    <string name="usage_help_close">关闭</string>
+    <string name="usage_help_copied">已复制获取命令</string>
+    <string name="usage_disconnect_title">断开平台用量？</string>
+    <string name="usage_disconnect_message">本机会删除已保存的平台令牌和用量数据。API Key 和余额不受影响。</string>
+    <string name="usage_token_empty">请输入平台用量令牌。</string>
+    <string name="usage_token_length">平台令牌长度不正确，请检查后重试。</string>
+    <string name="usage_token_chars">平台令牌只能包含可见英文字符。</string>
+    <string name="usage_token_save_failed">无法安全保存平台令牌（系统密钥库不可用），请重试。</string>
+    <string name="usage_err_invalid_token">平台令牌无效或已失效，请重新获取。</string>
+    <string name="usage_err_rate_limited">平台用量查询过于频繁，请稍后再试。</string>
+    <string name="usage_err_http">平台用量查询失败（HTTP %1$d）。</string>
+    <string name="usage_err_parse">平台返回的用量数据无法识别，请稍后重试。</string>
+    <string name="usage_err_browser">无法打开浏览器，请手动访问 platform.deepseek.com/usage。</string>
+    <string name="usage_err_generic">查询用量失败，请稍后重试。</string>
+
+    <string name="time_format">MM月dd日 HH:mm</string>
 </resources>

@@ -1,0 +1,574 @@
+--------- beginning of main
+D/AndroidRuntime(21398): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime(21398): Using default boot image
+I/AndroidRuntime(21398): Leaving lock profiling enabled
+W/app_process(21398): ART APEX data files are untrusted.
+I/app_process(21398): Using CollectorTypeCMC GC.
+D/nativeloader(21398): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so:libcallhost.so
+D/nativeloader(21398): Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+D/app_process(21398): u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+D/app_process(21398): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+D/nativeloader(21398): Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+D/nativeloader(21398): Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+W/app_process(21398): Unexpected CPU variant for x86: x86_64.
+W/app_process(21398): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+W/nativebridge(21398): Failed to bind-mount /system/etc/cpuinfo.x86_64.txt as /proc/cpuinfo: No such file or directory
+W/nativebridge(21398): Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: No such file or directory
+W/nativebridge(21398): Cannot create code cache directory ./code_cache: Read-only file system.
+V/libnb   (21398): enter native_bridge2_initialize (null) x86_64
+E/libnb   (21398): The translator implementation library has not been set.
+E/libnb   (21398): get_callbacks native_handle 0x39560f104f239c2d: 1 libnb:/system/lib64/libhoudini.so
+I/libnb   (21398): Found /system/lib64/libhoudini.so version 7
+D/nativeloader(21398): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+D/AndroidRuntime(21398): Calling main entry com.android.commands.monkey.Monkey
+D/nativeloader(21398): Load /system/lib64/libmonkey_jni.so using ns default for caller /system/framework/monkey.jar in same partition (is_bridged=0): ok
+W/Monkey  (21398): args: [-p, com.apibalance.app.debug, -s, 20261225, --throttle, 45, --pct-touch, 55, --pct-motion, 10, --pct-nav, 20, --pct-majornav, 10, --pct-appswitch, 0, --pct-syskeys, 0, --pct-anyevent, 5, 350]
+D/EventHub(  837): configureBatteryLocked rawBatteryId 1 name battery
+D/EventHub(  837): No input device configuration file found for device 'Monkey touch'.
+I/EventHub(  837): usingClockIoctl=true
+I/EventHub(  837): New device: id=7, fd=514, path='/dev/input/event8', name='Monkey touch', classes=TOUCH | TOUCH_MT | BATTERY, configuration='', keyLayout='', keyCharacterMap='', builtinKeyboard=false, 
+W/InputReader(  837): Input device Monkey touch should be associated with display id: 1 but the corresponding viewport cannot be found
+I/InputReader(  837): Device reconfigured: id=8, name='Monkey touch', size 900x1600, orientation Rotation0, mode DIRECT, display id 0
+W/InputReader(  837): Input device Monkey touch should be associated with display id: 1 but the corresponding viewport cannot be found
+I/InputReader(  837): Device added: id=8, eventHubId=7, name='Monkey touch', descriptor='e1fe28b90f915c7d1febbd52c1ef84b3c4cbed9f',sources=TOUCHSCREEN
+--------- beginning of system
+E/WindowManager(  837): Display reconfigured outside of a transition: Display{#0 state=ON size=900x1600 ROTATION_0}
+W/Monkey  (21398):  arg: "-p"
+W/Monkey  (21398):  arg: "com.apibalance.app.debug"
+W/Monkey  (21398):  arg: "-s"
+W/Monkey  (21398):  arg: "20261225"
+W/Monkey  (21398):  arg: "--throttle"
+W/Monkey  (21398):  arg: "45"
+W/Monkey  (21398):  arg: "--pct-touch"
+W/Monkey  (21398):  arg: "55"
+W/Monkey  (21398):  arg: "--pct-motion"
+W/Monkey  (21398):  arg: "10"
+W/Monkey  (21398):  arg: "--pct-nav"
+W/Monkey  (21398):  arg: "20"
+W/Monkey  (21398):  arg: "--pct-majornav"
+W/Monkey  (21398):  arg: "10"
+W/Monkey  (21398):  arg: "--pct-appswitch"
+W/Monkey  (21398):  arg: "0"
+W/Monkey  (21398):  arg: "--pct-syskeys"
+W/Monkey  (21398):  arg: "0"
+W/Monkey  (21398):  arg: "--pct-anyevent"
+W/Monkey  (21398):  arg: "5"
+W/Monkey  (21398):  arg: "350"
+W/Monkey  (21398): data="com.apibalance.app.debug"
+W/Monkey  (21398): data="20261225"
+W/Monkey  (21398): arg="--throttle" mCurArgData="null" mNextArg=5 argwas="--throttle" nextarg="45"
+W/Monkey  (21398): data="45"
+W/Monkey  (21398): arg="--pct-touch" mCurArgData="null" mNextArg=7 argwas="--pct-touch" nextarg="55"
+W/Monkey  (21398): data="55"
+W/Monkey  (21398): arg="--pct-motion" mCurArgData="null" mNextArg=9 argwas="--pct-motion" nextarg="10"
+W/Monkey  (21398): data="10"
+W/Monkey  (21398): arg="--pct-nav" mCurArgData="null" mNextArg=11 argwas="--pct-nav" nextarg="20"
+W/Monkey  (21398): data="20"
+W/Monkey  (21398): arg="--pct-majornav" mCurArgData="null" mNextArg=13 argwas="--pct-majornav" nextarg="10"
+W/Monkey  (21398): data="10"
+W/Monkey  (21398): arg="--pct-appswitch" mCurArgData="null" mNextArg=15 argwas="--pct-appswitch" nextarg="0"
+W/Monkey  (21398): data="0"
+W/Monkey  (21398): arg="--pct-syskeys" mCurArgData="null" mNextArg=17 argwas="--pct-syskeys" nextarg="0"
+W/Monkey  (21398): data="0"
+W/Monkey  (21398): arg="--pct-anyevent" mCurArgData="null" mNextArg=19 argwas="--pct-anyevent" nextarg="5"
+W/Monkey  (21398): data="5"
+W/ActivityManager(  837): registerReceiverWithFeature: no app for null
+W/ActivityTaskManager(  837): callingPackage for (uid=0, pid=21398) has no WPC
+V/GrammaticalInflectionUtils(  837): AttributionSource: android.content.AttributionSource@d14214ab does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+W/OptProp (  837): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+W/OptProp (  837): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+E/CellBroadcastUtils(  837): getDefaultCellBroadcastReceiverPackageName: no package found
+I/ActivityTaskManager(  837): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.apibalance.app.debug/com.apibalance.app.MainActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+V/WindowManagerShell( 1087): Transition requested (#37): android.os.BinderProxy@8d1a7e TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10051 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.apibalance.app.debug/com.apibalance.app.MainActivity } baseActivity=ComponentInfo{com.apibalance.app.debug/com.apibalance.app.MainActivity} topActivity=ComponentInfo{com.apibalance.app.debug/com.apibalance.app.MainActivity} origActivity=null realActivity=ComponentInfo{com.apibalance.app.debug/com.apibalance.app.MainActivity} numActivities=2 lastActiveTime=2527213 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@59adbdf} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{f67c02c com.apibalance.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(590, 77 - 1011, 859) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityLetterboxAppWidth=-1 topActivityLetterboxAppHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 37 }
+D/ShellSplitScreen( 1087): logExit: no-op, mLoggerSessionId is null
+D/BackgroundInstallControlService(  837): Package event received: 0
+W/OptProp (  837): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+D/BackgroundInstallControlService(  837): Package event received: 0
+D/BackgroundInstallControlService(  837): Package event received: 0
+V/Configuration(19292): Updating configuration, locales updated from [zh_CN_#Hans] to [en]
+D/CoreBackPreview(  837): Window{c376ab5 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d51bcbb, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+W/InputReader(  837): Received unexpected event (0x35, 0x343) for slot 0 with tracking id 0
+W/InputDispatcher(  837): Not sending touch gesture to ae3d9d3 ActivityRecordInputSink com.apibalance.app.debug/com.apibalance.app.MainActivity because it has config NO_INPUT_CHANNEL
+I/InputDispatcher(  837): Dropping event because no targets were found: MotionEvent
+D/gralloc_kona(19292): gralloc_alloc: Creating ashmem region of size 5763072
+D/gralloc_kona(19292): gralloc_alloc: Creating ashmem region of size 5763072
+D/gralloc_kona(19292): gralloc_alloc: Creating ashmem region of size 5763072
+W/InputReader(  837): Received unexpected event (0x35, 0x1a9) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x59b) for slot 0 with tracking id 0
+W/InputDispatcher(  837): Not sending touch gesture to ae3d9d3 ActivityRecordInputSink com.apibalance.app.debug/com.apibalance.app.MainActivity because it has config NO_INPUT_CHANNEL
+I/InputDispatcher(  837): Dropping event because no targets were found: MotionEvent
+V/WindowManagerShell( 1087): onTransitionReady(transaction=3594887644745)
+I/ActivityTaskManager(  837): Displayed com.apibalance.app.debug/com.apibalance.app.MainActivity for user 0: +113ms
+V/WindowManagerShell( 1087): onTransitionReady (#37) android.os.BinderProxy@8d1a7e: {id=37 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+V/WindowManagerShell( 1087):         {m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{101926905 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity)/@0x9c26af5 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 900, 1600) epz=Point(900, 1600) d=-1->0 r=-1->0:-1 bc=fffafafa component=com.apibalance.app.debug/com.apibalance.app.MainActivity opt={t=FROM_STYLE mUserId=0}},
+V/WindowManagerShell( 1087):         {m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{194263312 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity)/@0x2dc608a sb=Rect(0, 0 - 900, 1600) eb=Rect(0, 0 - 900, 1600) epz=Point(900, 1600) d=0 bc=fffafafa component=com.apibalance.app.debug/com.apibalance.app.MainActivity opt={t=FROM_STYLE mUserId=0}}
+V/WindowManagerShell( 1087):     ]}
+V/WindowManager(  837): Sent Transition (#37) createdAt=12-25 19:09:34.675 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10051 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.apibalance.app.debug/com.apibalance.app.MainActivity } baseActivity=ComponentInfo{com.apibalance.app.debug/com.apibalance.app.MainActivity} topActivity=ComponentInfo{com.apibalance.app.debug/com.apibalance.app.MainActivity} origActivity=null realActivity=ComponentInfo{com.apibalance.app.debug/com.apibalance.app.MainActivity} numActivities=2 lastActiveTime=2527213 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{d88402f Task{9df5c09 #14 type=standard A=10051:com.apibalance.app.debug}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{4798843 com.apibalance.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(590, 77 - 1011, 859) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityLetterboxAppWidth=-1 topActivityLetterboxAppHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 37 }
+V/WindowManager(  837):     startWCT=WindowContainerTransaction { changes= {} hops= [] errorCallbackToken=null taskFragmentOrganizer=null }
+V/WindowManagerShell( 1087): Playing animation for (#37) android.os.BinderProxy@8d1a7e@0
+V/ShellRecents( 1087): RecentsTransitionHandler.startAnimation: no controller found
+W/UserManagerService(  837): Requested status bar icon for non-badged user 0
+V/WindowManagerShell( 1087): Transition doesn't have explicit remote, search filters for match for {id=37 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{101926905 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity)/@0x9c26af5 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 900, 1600) epz=Point(900, 1600) d=-1->0 r=-1->0:-1 bc=fffafafa component=com.apibalance.app.debug/com.apibalance.app.MainActivity opt={t=FROM_STYLE mUserId=0}},{m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{194263312 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity)/@0x2dc608a sb=Rect(0, 0 - 900, 1600) eb=Rect(0, 0 - 900, 1600) epz=Point(900, 1600) d=0 bc=fffafafa component=com.apibalance.app.debug/com.apibalance.app.MainActivity opt={t=FROM_STYLE mUserId=0}}]}
+V/WindowManagerShell( 1087):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{app.lawnchair/app.lawnchair.LawnchairLauncher} launchCookie=null windowingMode=undefined},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@b0913b7, appThread = android.app.IApplicationThread$Stub$Proxy@d695724, debugName = QuickstepLaunchHome }}
+V/WindowManagerShell( 1087):  Delegate animation for (#37) to null
+V/WindowManagerShell( 1087): start default transition animation, info = {id=37 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{101926905 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity)/@0x9c26af5 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 900, 1600) epz=Point(900, 1600) d=-1->0 r=-1->0:-1 bc=fffafafa component=com.apibalance.app.debug/com.apibalance.app.MainActivity opt={t=FROM_STYLE mUserId=0}},{m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{194263312 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity)/@0x2dc608a sb=Rect(0, 0 - 900, 1600) eb=Rect(0, 0 - 900, 1600) epz=Point(900, 1600) d=0 bc=fffafafa component=com.apibalance.app.debug/com.apibalance.app.MainActivity opt={t=FROM_STYLE mUserId=0}}]}
+V/WindowManager(  837):     info={id=37 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+V/WindowManager(  837):         {m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{101926905 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity)/@0x6f085d8 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 900, 1600) epz=Point(900, 1600) d=-1->0 r=-1->0:-1 bc=fffafafa component=com.apibalance.app.debug/com.apibalance.app.MainActivity opt={t=FROM_STYLE mUserId=0}},
+V/WindowManager(  837):         {m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{194263312 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity)/@0x70b58f7 sb=Rect(0, 0 - 900, 1600) eb=Rect(0, 0 - 900, 1600) epz=Point(900, 1600) d=0 bc=fffafafa component=com.apibalance.app.debug/com.apibalance.app.MainActivity opt={t=FROM_STYLE mUserId=0}}
+V/WindowManager(  837):     ]}
+V/WindowManagerShell( 1087): loadAnimation: anim=android.view.animation.AnimationSet@c1e67d7 animAttr=0x5 type=OPEN isEntrance=false
+D/PermissionCache(  707): checking android.permission.READ_FRAME_BUFFER for uid=10032 => granted (172 us)
+D/PermissionCache(  707): checking android.permission.CAPTURE_BLACKOUT_CONTENT for uid=10032 => granted (120 us)
+D/gralloc_kona(  707): gralloc_alloc: Creating ashmem region of size 8192
+D/gralloc_kona( 1087): gralloc_alloc: Creating ashmem region of size 925696
+D/HWUI    ( 1087): HOOK FAILED! Expected 3 got = 2
+D/gralloc_kona( 1087): gralloc_alloc: Creating ashmem region of size 925696
+V/WindowManagerShell( 1087): loadAnimation: anim=android.view.animation.AnimationSet@3731f2e animAttr=0x4 type=OPEN isEntrance=true
+D/gralloc_kona(  707): gralloc_alloc: Creating ashmem region of size 8192
+D/gralloc_kona( 1087): gralloc_alloc: Creating ashmem region of size 925696
+D/HWUI    ( 1087): HOOK FAILED! Expected 3 got = 2
+D/gralloc_kona( 1087): gralloc_alloc: Creating ashmem region of size 925696
+V/WindowManagerShell( 1087):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@ef73645
+W/InputDispatcher(  837): Waiting because no window has focus but ActivityRecord{101926905 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity t14} may eventually add a window when it finishes starting up. Will wait for 25000ms
+I/ImeTracker(  837): com.apibalance.app.debug:d46f31ce: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+D/InsetsController(19292): hide(ime(), fromIme=false)
+I/ImeTracker(19292): com.apibalance.app.debug:d46f31ce: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/ActivityThread(19292): Schedule relaunch activity: com.apibalance.app.MainActivity
+I/BpBinder(  707): onLastStrongRef automatically unlinking death recipients: 
+V/Configuration(19292): Updating configuration, locales updated from [zh_CN_#Hans] to [zh]
+I/lance.app.debug(19292): AssetManager2(0x70f1366e7438) locale list changing from [] to [zh]
+W/WindowOnBackDispatcher(19292): sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@d2bb765
+D/CoreBackPreview(  837): Window{c376ab5 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity}: Setting back callback null
+I/ImeTracker(19292): com.apibalance.app.debug:6a95a086: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_CLOSE_CURRENT_SESSION fromUser false
+D/InsetsController(19292): hide(ime(), fromIme=false)
+I/ImeTracker(19292): com.apibalance.app.debug:6a95a086: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+W/InputReader(  837): Received unexpected event (0x35, 0xf2) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x8) for slot 0 with tracking id 0
+I/IPCThreadState( 1074): oneway function results for code 31 on binder at 0xe23817f0 will be dropped but finished with status UNKNOWN_TRANSACTION
+I/IPCThreadState( 1074): oneway function results for code 31 on binder at 0xe23817f0 will be dropped but finished with status UNKNOWN_TRANSACTION
+I/IPCThreadState( 1074): oneway function results for code 31 on binder at 0xe23817f0 will be dropped but finished with status UNKNOWN_TRANSACTION
+I/WindowManager(  837): finishDrawing of relaunch: Window{c376ab5 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity} 68ms
+V/WindowManagerShell( 1087): Transition animation finished (aborted=false), notifying core (#37) android.os.BinderProxy@8d1a7e@0
+V/WindowManager(  837): Finish Transition (#37): created at 12-25 19:09:34.675 collect-started=0.036ms request-sent=4.642ms started=5.636ms ready=9.114ms sent=114.375ms finished=394.301ms
+D/VRI[MainActivity](19292): visibilityChanged oldVisibility=true newVisibility=false
+V/WindowManagerShell( 1087): Track 0 became idle
+V/WindowManagerShell( 1087): All active transition animations finished
+W/UserManagerService(  837): Requested status bar icon for non-badged user 0
+W/UserManagerService(  837): Requested status bar icon for non-badged user 0
+D/BackgroundInstallControlService(  837): Package event received: 0
+W/InputReader(  837): Received unexpected event (0x35, 0x1c3) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x7f) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x2bf) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x3d8) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x1df) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x4e5) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x36d) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x62) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x234) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0xa9) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x61d) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x34a) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x377) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x2cd) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x562) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x125) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x1bf) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x15) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x5bf) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x18b) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x179) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x61a) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x354) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x341) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x2ff) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x27e) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x279) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x4c4) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x2d5) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x2ce) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x167) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x2c6) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x78) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x12c) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x3fe) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x149) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x193) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x3e7) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x134) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x3a9) for slot 0 with tracking id 0
+D/CoreBackPreview(  837): Window{95a94a1 u0 PopupWindow:2df351d}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@eead9dd, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+D/gralloc_kona(19292): gralloc_alloc: Creating ashmem region of size 1576960
+D/gralloc_kona(19292): gralloc_alloc: Creating ashmem region of size 1576960
+D/gralloc_kona(19292): gralloc_alloc: Creating ashmem region of size 1576960
+W/InputReader(  837): Received unexpected event (0x35, 0x263) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x2a1) for slot 0 with tracking id 0
+W/InputDispatcher(  837): Waiting because no window has focus but ActivityRecord{101926905 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity t14} may eventually add a window when it finishes starting up. Will wait for 25000ms
+W/InputReader(  837): Received unexpected event (0x35, 0x305) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x74) for slot 0 with tracking id 0
+W/WindowOnBackDispatcher(19292): sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@8ff0160
+D/CoreBackPreview(  837): Window{95a94a1 u0 PopupWindow:2df351d}: Setting back callback null
+D/HWUI    (19292): endAllActiveAnimators on 0x70f1e674a540 (DropDownListView) with handle 0x70f196723660
+W/InputReader(  837): Received unexpected event (0x35, 0x365) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x441) for slot 0 with tracking id 0
+W/InputDispatcher(  837): Not creating InputTarget for 95a94a1 PopupWindow:2df351d, no input channel
+W/InputReader(  837): Received unexpected event (0x35, 0x2c5) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x71) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x57b) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x266) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x62) for slot 0 with tracking id 0
+I/IPCThreadState( 1074): oneway function results for code 31 on binder at 0xe23817f0 will be dropped but finished with status UNKNOWN_TRANSACTION
+I/IPCThreadState( 1074): oneway function results for code 31 on binder at 0xe23817f0 will be dropped but finished with status UNKNOWN_TRANSACTION
+I/IPCThreadState( 1074): oneway function results for code 31 on binder at 0xe23817f0 will be dropped but finished with status UNKNOWN_TRANSACTION
+I/InputDispatcher(  837): No touch state on display 0
+E/InputDispatcher(  837): Could not find a source window in transferTouchOnDisplay for 0x70f286729650
+I/WindowManager(  837): Could not transfer touch to the status bar
+D/CoreBackPreview(  837): Window{14040d1 u0 NotificationShade}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7a74b4c, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+I/IPCThreadState( 1074): oneway function results for code 31 on binder at 0xe23817f0 will be dropped but finished with status UNKNOWN_TRANSACTION
+D/BackgroundInstallControlService(  837): Package event received: 0
+W/ActivityManager(  837): Unknown package:com.google.android.gms
+I/IPCThreadState( 1074): oneway function results for code 31 on binder at 0xe23817f0 will be dropped but finished with status UNKNOWN_TRANSACTION
+D/Zygote  (  652): Forked child process 21417
+I/ActivityManager(  837): Start proc 21417:com.android.permissioncontroller/u0a44 for service {com.android.permissioncontroller/com.android.permissioncontroller.permission.service.v33.SafetyCenterQsTileService}
+D/gralloc_kona( 1087): gralloc_alloc: Creating ashmem region of size 5763072
+W/InputDispatcher(  837): Waiting because no window has focus but ActivityRecord{101926905 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity t14} may eventually add a window when it finishes starting up. Will wait for 25000ms
+E/Zygote  (21417): pkg name is 0 => com.android.permissioncontroller, data dir is /data/user_de/0/com.android.permissioncontroller
+D/HWUI    ( 1087): HOOK FAILED! Expected 3 got = 2
+W/zygote64(21417): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: nemuhotd
+D/gralloc_kona( 1087): gralloc_alloc: Creating ashmem region of size 5763072
+W/VRI[MainActivity](19292): Cancelling event (no window focus):KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_DOWN, scanCode=0, metaState=0, flags=0x28, repeatCount=0, eventTime=2529635119281, downTime=2529625000000, deviceId=-1, source=0x101, displayId=-1 }
+W/VRI[MainActivity](19292): Cancelling event (no window focus):KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_DOWN, scanCode=0, metaState=0, flags=0x28, repeatCount=0, eventTime=2529635119281, downTime=2529625000000, deviceId=-1, source=0x101, displayId=-1 }
+W/VRI[MainActivity](19292): Cancelling event (no window focus):KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_DOWN, scanCode=0, metaState=0, flags=0x28, repeatCount=0, eventTime=2529635119281, downTime=2529625000000, deviceId=-1, source=0x101, displayId=-1 }
+W/VRI[MainActivity](19292): Cancelling event (no window focus):KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_DOWN, scanCode=0, metaState=0, flags=0x28, repeatCount=0, eventTime=2529635119281, downTime=2529625000000, deviceId=-1, source=0x101, displayId=-1 }
+W/VRI[MainActivity](19292): Cancelling event (no window focus):KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_DOWN, scanCode=0, metaState=0, flags=0x28, repeatCount=0, eventTime=2529635119281, downTime=2529625000000, deviceId=-1, source=0x101, displayId=-1 }
+W/VRI[MainActivity](19292): Cancelling event (no window focus):KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_DOWN, scanCode=0, metaState=0, flags=0x28, repeatCount=0, eventTime=2529635119281, downTime=2529625000000, deviceId=-1, source=0x101, displayId=-1 }
+D/DeviceEntryIconViewBinder( 1087): Initializing device entry fgIconView
+I/ndroid.systemui( 1087): Background concurrent mark compact GC freed 13MB AllocSpace bytes, 2(40KB) LOS objects, 49% free, 12MB/25MB, paused 1.105ms,1.747ms total 129.781ms
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call release. 
+W/System  ( 1087): A resource failed to call HardwareBuffer.close. 
+W/System  ( 1087): A resource failed to call HardwareBuffer.close. 
+I/Zygote  (21417): seccomp disabled by setenforce 0
+I/ssioncontroller(21417): Using CollectorTypeCMC GC.
+W/ssioncontroller(21417): Unexpected CPU variant for x86: x86_64.
+W/ssioncontroller(21417): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+E/ssioncontroller(21417): Not starting debugger since process cannot load the jdwp agent.
+W/InputReader(  837): Received unexpected event (0x35, 0x22c) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x0) for slot 0 with tracking id 0
+D/nativeloader(21417): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+D/SystemServerTiming(  837): getUserSwitchability-0
+D/SystemServerTiming(  837): TM.isInCall
+D/SystemServerTiming(  837): hasUserRestriction-DISALLOW_USER_SWITCH
+D/SystemServerTiming(  837): getInt-ALLOW_USER_SWITCHING_WHEN_SYSTEM_USER_LOCKED
+D/SystemServerTiming(  837): isUserUnlocked-USER_SYSTEM
+D/SystemServerTiming(  837): getUserSwitchability-0
+D/SystemServerTiming(  837): TM.isInCall
+D/SystemServerTiming(  837): hasUserRestriction-DISALLOW_USER_SWITCH
+D/SystemServerTiming(  837): getInt-ALLOW_USER_SWITCHING_WHEN_SYSTEM_USER_LOCKED
+D/SystemServerTiming(  837): isUserUnlocked-USER_SYSTEM
+D/ApplicationLoaders(21417): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+D/ApplicationLoaders(21417): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+D/ApplicationLoaders(21417): Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+D/nativeloader(21417): Configuring clns-shared-7 for other apk /apex/com.android.permission/priv-app/PermissionController@V417IR/PermissionController.apk. target_sdk_version=35, uses_libraries=, library_path=/apex/com.android.permission/priv-app/PermissionController@V417IR/lib/x86_64:/system/lib64:/system/product/lib64:/vendor/lib64:/vendor/lib64/hw, permitted_path=/data:/mnt/expand:/data/user_de/0/com.android.permissioncontroller:/apex/com.android.permission/priv-app/PermissionController@V417IR:/system/lib64:/system/product/lib64:/vendor/lib64:/vendor/lib64/hw
+D/nativeloader(21417): InitApexLibraries:
+D/nativeloader(21417):   com_android_adservices: libhpke_jni.so:libtflite_support_classifiers_native.so
+D/nativeloader(21417):   com_android_appsearch: libicing.so
+D/nativeloader(21417):   com_android_art: libartservice.so
+D/nativeloader(21417):   com_android_btservices: libbluetooth_jni.so
+D/nativeloader(21417):   com_android_conscrypt: libjavacrypto.so
+D/nativeloader(21417):   com_android_extservices: libtflite_support_classifiers_native.so
+D/nativeloader(21417):   com_android_mediaprovider: libpdfclient.so
+D/nativeloader(21417):   com_android_nfcservices: libnfc_nci_jni.so
+D/nativeloader(21417):   com_android_ondevicepersonalization: libfcp_cpp_dep_jni.so:libfcp_hpke_jni.so
+D/nativeloader(21417):   com_android_os_statsd: libstats_jni.so
+D/nativeloader(21417):   com_android_tethering: libcrypto.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libmainlinecronet.126.0.6423.0.so:libssl.so:libandroid_net_connectivity_com_android_net_module_util_jni.so:libservice-connectivity.so:libservice-thread-jni.so
+D/nativeloader(21417):   com_android_uwb: libuwb_uci_jni_rust.so
+D/nativeloader(21417):   com_android_virt: libvirtualizationservice_jni.so:libvirtualmachine_jni.so
+D/nativeloader(21417):   com_android_wifi: libservice-wifi-jni.so
+D/CompatChangeReporter(21417): Compat change id reported: 202956589; UID 10044; state: ENABLED
+I/ssioncontroller(21417): AssetManager2(0x70f1366d41f8) locale list changing from [] to [zh-Hans-CN]
+V/GraphicsEnvironment(21417): Currently set values for:
+V/GraphicsEnvironment(21417):   angle_gl_driver_selection_pkgs=[]
+V/GraphicsEnvironment(21417):   angle_gl_driver_selection_values=[]
+V/GraphicsEnvironment(21417): com.android.permissioncontroller is not listed in per-application setting
+V/GraphicsEnvironment(21417): Neither updatable production driver nor prerelease driver is supported.
+D/BiometricsRepositoryImpl( 1087): currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+D/BiometricsRepositoryImpl( 1087): currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+E/HealthConnectManager(21417): Health permission group or HC package not found
+E/HealthConnectManager(21417): android.content.pm.PackageManager$NameNotFoundException: android.permission-group.HEALTH
+E/HealthConnectManager(21417): 	at android.app.ApplicationPackageManager.getPermissionGroupInfo(ApplicationPackageManager.java:444)
+E/HealthConnectManager(21417): 	at android.health.connect.HealthConnectManager.getHealthPermissions(HealthConnectManager.java:2071)
+E/HealthConnectManager(21417): 	at com.android.permissioncontroller.permission.utils.KotlinUtils.addHealthPermissions(KotlinUtils.kt:1650)
+E/HealthConnectManager(21417): 	at com.android.permissioncontroller.PermissionControllerApplication.onCreate(PermissionControllerApplication.java:56)
+E/HealthConnectManager(21417): 	at android.app.Instrumentation.callApplicationOnCreate(Instrumentation.java:1391)
+E/HealthConnectManager(21417): 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7735)
+E/HealthConnectManager(21417): 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+E/HealthConnectManager(21417): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2511)
+E/HealthConnectManager(21417): 	at android.os.Handler.dispatchMessage(Handler.java:109)
+E/HealthConnectManager(21417): 	at android.os.Looper.loopOnce(Looper.java:232)
+E/HealthConnectManager(21417): 	at android.os.Looper.loop(Looper.java:317)
+E/HealthConnectManager(21417): 	at android.app.ActivityThread.main(ActivityThread.java:8971)
+E/HealthConnectManager(21417): 	at java.lang.reflect.Method.invoke(Native Method)
+E/HealthConnectManager(21417): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:597)
+E/HealthConnectManager(21417): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:919)
+W/PermissionMapping(21417): No health connect permissions found.
+D/BiometricsRepositoryImpl( 1087): currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+W/InputReader(  837): Received unexpected event (0x35, 0x6b) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x5d7) for slot 0 with tracking id 0
+D/BiometricsRepositoryImpl( 1087): currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+D/BiometricsRepositoryImpl( 1087): currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+D/BiometricsRepositoryImpl( 1087): currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+W/InputReader(  837): Received unexpected event (0x35, 0x18e) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x2df) for slot 0 with tracking id 0
+D/DeviceEntryIconViewBinder( 1087): Updating device entry icon image state ForegroundIconViewModel(type=UNLOCK, useAodVariant=false, tint=-3087105, padding=48)
+D/ControlsListingControllerImpl( 1087): Subscribing callback, service count: 0
+D/ControlsListingControllerImpl( 1087): Subscribing callback, service count: 0
+D/ControlsListingControllerImpl( 1087): Subscribing callback, service count: 0
+W/InputReader(  837): Received unexpected event (0x35, 0x291) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x315) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0xfd) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x2b3) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x357) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0xeb) for slot 0 with tracking id 0
+E/StackScroller( 1087): Invalid pointerId=-1 in onTouchEvent ACTION_CANCEL
+E/TaskPersister(  837): File error accessing recents directory (directory doesn't exist?).
+W/InputReader(  837): Received unexpected event (0x35, 0x83) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x5ad) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x289) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x431) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x4a) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x537) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x26f) for slot 0 with tracking id 0
+I/init    (21431): type=1400 audit(0.0:12017): avc:  denied  { transition } for  path="/system/xbin/serial_console" dev="sda6" ino=3984 scontext=u:r:init:s0 tcontext=u:r:su:s0 tclass=process permissive=1
+I/init    (21431): type=1400 audit(0.0:12018): avc:  denied  { entrypoint } for  path="/system/xbin/serial_console" dev="sda6" ino=3984 scontext=u:r:su:s0 tcontext=u:object_r:system_file:s0 tclass=file permissive=1
+I/init    (21431): type=1400 audit(0.0:12019): avc:  denied  { noatsecure } for  scontext=u:r:init:s0 tcontext=u:r:su:s0 tclass=process permissive=1
+I/serial_console(21431): type=1400 audit(0.0:12020): avc:  denied  { rlimitinh } for  scontext=u:r:init:s0 tcontext=u:r:su:s0 tclass=process permissive=1
+I/serial_console(21431): type=1400 audit(0.0:12021): avc:  denied  { siginh } for  scontext=u:r:init:s0 tcontext=u:r:su:s0 tclass=process permissive=1
+W/InputReader(  837): Received unexpected event (0x35, 0xf4) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x193) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x4f) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x2dd) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x4ff) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x134) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x13f) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x53e) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x198) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x2dd) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x37a) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x103) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x185) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0xd6) for slot 0 with tracking id 0
+I/Tile.CustomTile( 1087): The activity is starting
+I/LegacyActivityStarterInternalImpl( 1087): Invoking dismissKeyguardThenExecute, afterKeyguardGone: false
+D/CompatChangeReporter(  837): Compat change id reported: 296478951; UID 10044; state: ENABLED
+E/ActivityTaskManager(  837): Activity start ONLY allowed by BAL_ALLOW_NON_APP_VISIBLE_WINDOW realCallingUid has non-app visible window {2000=1, 2040=1}: [callingPackage: com.android.permissioncontroller; callingPackageTargetSdk: 35; callingUid: 10044; callingPid: -1; appSwitchState: 2; callingUidHasVisibleActivity: false; callingUidHasNonAppVisibleWindow: false; callingUidProcState: CACHED_EMPTY; isCallingUidPersistentSystemProcess: false; allowBalExemptionForSystemProcess: false; intent: Intent { act=android.intent.action.VIEW_SAFETY_CENTER_QS flg=0x10000000 cmp=com.android.permissioncontroller/.safetycenter.ui.SafetyCenterQsActivity }; callerApp: null; balAllowedByPiCreator: BSP.NONE; balAllowedByPiCreatorWithHardening: BSP.NONE; resultIfPiCreatorAllowsBal: BAL_BLOCK; callerStartMode: MODE_BACKGROUND_ACTIVITY_START_SYSTEM_DEFINED; hasRealCaller: true; isCallForResult: false; isPendingIntent: true; autoOptInReason: null; realCallingPackage: com.android.systemui; realCallingPackageTargetSdk: 35; realCallingUid: 10032; realCallingPid: 1087; realCallingUidHasVisibleActivity: false; realCallingUidHasNonAppVisibleWindow: true; realCallingUidProcState: PERSISTENT_UI; isRealCallingUidPersistentSystemProcess: true; originatingPendingIntent: PendingIntentRecord{14fc2f1 com.android.permissioncontroller startActivity}; realCallerApp: ProcessRecord{f00767f 1087:com.android.systemui/u0a32}; realInVisibleTask: false; balAllowedByPiSender: BSP.ALLOW_BAL; resultIfPiSenderAllowsBal: BAL_ALLOW_NON_APP_VISIBLE_WINDOW; realCallerStartMode: MODE_BACKGROUND_ACTIVITY_START_ALLOWED; balRequireOptInByPendingIntentCreator: true; balDontBringExistingBackgroundTaskStackToFg: true]
+I/ActivityTaskManager(  837): START u0 {act=android.intent.action.VIEW_SAFETY_CENTER_QS flg=0x10000000 cmp=com.android.permissioncontroller/.safetycenter.ui.SafetyCenterQsActivity} with LAUNCH_SINGLE_INSTANCE from uid 10044 (realCallingUid=10032) (BAL_ALLOW_NON_APP_VISIBLE_WINDOW) result code=102
+I/ActivityTransitionAnimator( 1087): launchResult=0 willAnimate=true hideKeyguardWithAnimation=false
+W/InputReader(  837): Received unexpected event (0x35, 0x2b2) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x15d) for slot 0 with tracking id 0
+E/HidlServiceManagement(  837): getService: Potential race detected, descriptor: android.hardware.graphics.allocator@2.0::IAllocator instance: default
+D/gralloc_kona(  837): gralloc_alloc: Creating ashmem region of size 8192
+W/InputReader(  837): Received unexpected event (0x35, 0x7) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x63e) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x3e2) for slot 0 with tracking id 0
+I/BpBinder(  707): onLastStrongRef automatically unlinking death recipients: 
+W/InputReader(  837): Received unexpected event (0x35, 0x347) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x5e8) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x10f) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x133) for slot 0 with tracking id 0
+W/WindowOnBackDispatcher( 1087): sendCancelIfRunning: isInProgress=false callback=com.android.systemui.back.domain.interactor.BackActionInteractor$callback$2@ff2f4c7
+D/CoreBackPreview(  837): Window{14040d1 u0 NotificationShade}: Setting back callback null
+I/IPCThreadState( 1074): oneway function results for code 31 on binder at 0xe23817f0 will be dropped but finished with status UNKNOWN_TRANSACTION
+D/ControlsListingControllerImpl( 1087): Unsubscribing callback
+D/ControlsListingControllerImpl( 1087): Unsubscribing callback
+D/ControlsListingControllerImpl( 1087): Unsubscribing callback
+W/InputReader(  837): Received unexpected event (0x35, 0x195) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x5dc) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x274) for slot 0 with tracking id 0
+I/ImeTracker(19292): com.apibalance.app.debug:a97d8e41: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_FROM_VIEW fromUser false
+D/InsetsController(19292): hide(ime(), fromIme=false)
+I/ImeTracker(19292): com.apibalance.app.debug:a97d8e41: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+W/InputReader(  837): Received unexpected event (0x35, 0x14a) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x3f1) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x2db) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x239) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x158) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0xa8) for slot 0 with tracking id 0
+E/ActivityManager(  837): Can't use null intent with direct IIntentSender call
+W/InputReader(  837): Received unexpected event (0x35, 0x12) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x566) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x2c4) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x5b) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x11) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x204) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x6) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x21a) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x6d) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x32) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x5b0) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x33f) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x222) for slot 0 with tracking id 0
+W/ActivityTransitionAnimator( 1087): Remote animation timed out
+W/InputReader(  837): Received unexpected event (0x35, 0x157) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x19d) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x3f7) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x9e) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x62d) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x2ab) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x17c) for slot 0 with tracking id 0
+I/ImeTracker(19292): com.apibalance.app.debug:db16ce16: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController(19292): show(ime(), fromIme=false)
+D/InsetsController(19292): Setting requestedVisibleTypes to -1 (was -9)
+D/CoreBackPreview(  837): Window{c376ab5 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b3d1a6b, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+D/gralloc_kona( 1491): gralloc_alloc: Creating ashmem region of size 4096
+D/gralloc_kona( 1491): gralloc_alloc: Creating ashmem region of size 4096
+D/gralloc_kona( 1491): gralloc_alloc: Creating ashmem region of size 4096
+W/InputReader(  837): Received unexpected event (0x35, 0x1dc) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x502) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x23e) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x2e5) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x269) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x3b) for slot 0 with tracking id 0
+I/ImeTracker(19292): com.apibalance.app.debug:db16ce16: onShown
+W/InputReader(  837): Received unexpected event (0x35, 0x10e) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x163) for slot 0 with tracking id 0
+I/ImeTracker(19292): com.apibalance.app.debug:9332041f: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController(19292): show(ime(), fromIme=false)
+I/ImeTracker(19292): com.apibalance.app.debug:9332041f: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+W/InputReader(  837): Received unexpected event (0x36, 0x602) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x366) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x83) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x1b8) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x1c2) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x208) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x5e) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x269) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x43e) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x17d) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x429) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x532) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x22c) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0xff) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x2d5) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x496) for slot 0 with tracking id 0
+I/adbd    ( 2022): type=1400 audit(0.0:12035): avc:  denied  { write } for  name="fwmarkd" dev="tmpfs" ino=936 scontext=u:r:su:s0 tcontext=u:object_r:fwmarkd_socket:s0 tclass=sock_file permissive=1
+W/InputReader(  837): Received unexpected event (0x35, 0xd8) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x235) for slot 0 with tracking id 0
+I/ActivityTaskManager(  837): START u0 {act=android.intent.action.VIEW dat=https://platform.deepseek.com/... cmp=com.android.chromium/com.google.android.apps.chrome.IntentDispatcher} with LAUNCH_MULTIPLE from uid 10051 (sr=101926905) (BAL_ALLOW_VISIBLE_WINDOW) result code=102
+W/InputReader(  837): Received unexpected event (0x35, 0x298) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x352) for slot 0 with tracking id 0
+D/CoreBackPreview(  837): Window{e10f247 u0 PopupWindow:2df351d}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d606be3, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+D/gralloc_kona(19292): gralloc_alloc: Creating ashmem region of size 1576960
+D/gralloc_kona(19292): gralloc_alloc: Creating ashmem region of size 1576960
+D/gralloc_kona(19292): gralloc_alloc: Creating ashmem region of size 1576960
+W/InputReader(  837): Received unexpected event (0x35, 0x5) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x88) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x40) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x3af) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x7b) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x258) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x5e) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x1b2) for slot 0 with tracking id 0
+W/WindowOnBackDispatcher(19292): sendCancelIfRunning: isInProgress=false callback=ImeCallback=ImeOnBackInvokedCallback@252889976 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@1e1495b
+D/CoreBackPreview(  837): Window{c376ab5 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity}: Setting back callback null
+D/CoreBackPreview(  837): Window{c376ab5 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@942235e, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+I/ImeTracker(19292): com.apibalance.app.debug:48328c5f: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController(19292): hide(ime(), fromIme=false)
+W/WindowOnBackDispatcher(19292): sendCancelIfRunning: isInProgress=false callback=ImeCallback=ImeOnBackInvokedCallback@252889976 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@1e1495b
+D/CoreBackPreview(  837): Window{c376ab5 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity}: Setting back callback null
+D/InsetsController(19292): Setting requestedVisibleTypes to -9 (was -1)
+I/ImeTracker(19292): com.apibalance.app.debug:1e4c050: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_FROM_VIEW fromUser false
+D/InsetsController(19292): hide(ime(), fromIme=false)
+I/ImeTracker(19292): com.apibalance.app.debug:1e4c050: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+W/InputReader(  837): Received unexpected event (0x35, 0x3b) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x456) for slot 0 with tracking id 0
+I/ImeTracker(  837): com.apibalance.app.debug:4b75fbf4: onRequestShow at ORIGIN_SERVER reason ATTACH_NEW_INPUT fromUser false
+W/InputReader(  837): Received unexpected event (0x35, 0x112) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x1f3) for slot 0 with tracking id 0
+W/WindowOnBackDispatcher(19292): sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@b319ff1
+D/CoreBackPreview(  837): Window{e10f247 u0 PopupWindow:2df351d}: Setting back callback null
+I/ImeTracker(19292): com.apibalance.app.debug:3dadfcc4: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController(19292): hide(ime(), fromIme=false)
+I/ImeTracker(19292): com.apibalance.app.debug:3dadfcc4: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/ImeTracker(19292): com.apibalance.app.debug:74b79eb3: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_FROM_VIEW fromUser false
+D/InsetsController(19292): hide(ime(), fromIme=false)
+I/ImeTracker(19292): com.apibalance.app.debug:74b79eb3: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+W/InputReader(  837): Received unexpected event (0x35, 0x18f) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x3c2) for slot 0 with tracking id 0
+W/InputDispatcher(  837): Not creating InputTarget for e10f247 PopupWindow:2df351d, no input channel
+I/ImeTracker(  837): com.apibalance.app.debug:ecb0f3c4: onRequestShow at ORIGIN_SERVER reason ATTACH_NEW_INPUT fromUser false
+D/ImeInsetsSourceProvider(  837): showImePostLayout cancelled, isScheduledAndReadyToShowIme: false, mImeRequester: null, serverVisible: true, frozen: false, mWindowContainer is: non-null, windowState: Window{7469946 u0 InputMethod}, isDrawn: true, mGivenInsetsPending: false, dcTarget: Window{c376ab5 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity}, controlTarget: Window{c376ab5 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity}
+I/ImeTracker(  837): com.apibalance.app.debug:4b75fbf4: onCancelled at PHASE_WM_ABORT_SHOW_IME_POST_LAYOUT
+D/ImeInsetsSourceProvider(  837): showImePostLayout aborted, isScheduledAndReadyToShowIme: false, mImeRequester: null, serverVisible: true, frozen: false, mWindowContainer is: non-null, windowState: Window{7469946 u0 InputMethod}, isDrawn: true, mGivenInsetsPending: false, dcTarget: Window{c376ab5 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity}, controlTarget: Window{c376ab5 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity}
+I/ImeTracker(  837): com.apibalance.app.debug:ecb0f3c4: onFailed at PHASE_WM_ABORT_SHOW_IME_POST_LAYOUT
+I/ImeTracker( 1491): com.apibalance.app.debug:48328c5f: onHidden
+W/InputReader(  837): Received unexpected event (0x35, 0x121) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x2e0) for slot 0 with tracking id 0
+I/ImeTracker(19292): com.apibalance.app.debug:c95722af: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController(19292): show(ime(), fromIme=false)
+D/InsetsController(19292): Setting requestedVisibleTypes to -1 (was -9)
+D/CoreBackPreview(  837): Window{c376ab5 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@968eb10, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+I/ImeTracker(  837): com.apibalance.app.debug:c95722af: onCancelled at PHASE_WM_POST_LAYOUT_NOTIFY_CONTROLS_CHANGED
+W/InputReader(  837): Received unexpected event (0x35, 0xbb) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x351) for slot 0 with tracking id 0
+D/CoreBackPreview(  837): Window{d6c200e u0 PopupWindow:2df351d}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2ce2f1a, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+W/InputReader(  837): Received unexpected event (0x35, 0x3b) for slot 0 with tracking id 0
+D/gralloc_kona(19292): gralloc_alloc: Creating ashmem region of size 1576960
+D/gralloc_kona(19292): gralloc_alloc: Creating ashmem region of size 1576960
+D/gralloc_kona(19292): gralloc_alloc: Creating ashmem region of size 1576960
+W/InputReader(  837): Received unexpected event (0x35, 0x346) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x4cd) for slot 0 with tracking id 0
+I/ImeTracker(19292): com.apibalance.app.debug:c95722af: onShown
+I/ImeTracker(  837): com.apibalance.app.debug:c95722af: setFinished on previously finished token at PHASE_NOT_SET with STATUS_SUCCESS
+W/InputReader(  837): Received unexpected event (0x35, 0x44) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x1a9) for slot 0 with tracking id 0
+W/WindowOnBackDispatcher(19292): sendCancelIfRunning: isInProgress=false callback=ImeCallback=ImeOnBackInvokedCallback@252889976 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@52443ce
+D/CoreBackPreview(  837): Window{c376ab5 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity}: Setting back callback null
+D/CoreBackPreview(  837): Window{c376ab5 u0 com.apibalance.app.debug/com.apibalance.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d148d41, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+W/InputReader(  837): Received unexpected event (0x35, 0x1e3) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x35, 0x33e) for slot 0 with tracking id 0
+W/InputReader(  837): Received unexpected event (0x36, 0x4a1) for slot 0 with tracking id 0
+W/WindowOnBackDispatcher(19292): sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@392ba5
+D/CoreBackPreview(  837): Window{d6c200e u0 PopupWindow:2df351d}: Setting back callback null
+I/Monkey  (21398): Events injected: 350
+I/commands.monkey(21398): type=1400 audit(0.0:12036): avc:  denied  { transfer } for  scontext=u:r:su:s0 tcontext=u:r:system_server:s0 tclass=binder permissive=1
+I/Monkey  (21398): ## Network stats: elapsed time=6956ms (0ms mobile, 0ms wifi, 6956ms not connected)
+I/app_process(21398): System.exit called, status: 0
+I/AndroidRuntime(21398): VM exiting with result code 0.
+I/EventHub(  837): Removing device Monkey touch due to epoll hang-up event.
+I/EventHub(  837): Removed device: path=/dev/input/event8 name=Monkey touch id=7 fd=514 classes=TOUCH | TOUCH_MT | BATTERY
+I/EventHub(  837): Removing device '/dev/input/event8' due to inotify event
+I/InputReader(  837): Device removed: id=8, eventHubId=7, name='Monkey touch', descriptor='e1fe28b90f915c7d1febbd52c1ef84b3c4cbed9f', sources=TOUCHSCREEN
+E/WindowManager(  837): Display reconfigured outside of a transition: Display{#0 state=ON size=900x1600 ROTATION_0}
+I/init    (21436): type=1400 audit(0.0:12037): avc:  denied  { transition } for  path="/system/xbin/serial_console" dev="sda6" ino=3984 scontext=u:r:init:s0 tcontext=u:r:su:s0 tclass=process permissive=1
+I/init    (21436): type=1400 audit(0.0:12038): avc:  denied  { noatsecure } for  scontext=u:r:init:s0 tcontext=u:r:su:s0 tclass=process permissive=1
+I/serial_console(21436): type=1400 audit(0.0:12039): avc:  denied  { rlimitinh } for  scontext=u:r:init:s0 tcontext=u:r:su:s0 tclass=process permissive=1
+I/serial_console(21436): type=1400 audit(0.0:12040): avc:  denied  { siginh } for  scontext=u:r:init:s0 tcontext=u:r:su:s0 tclass=process permissive=1
+E/ActivityTransitionAnimator( 1087): The remote animation was neither cancelled or started within 5000
+I/sh      (21437): type=1400 audit(0.0:12041): avc:  denied  { write search } for  name="tmp" dev="sdc3" ino=3932162 scontext=u:r:su:s0 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=1
+I/sh      (21437): type=1400 audit(0.0:12042): avc:  denied  { getattr } for  path="/data/local/tmp" dev="sdc3" ino=3932162 scontext=u:r:su:s0 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=1
+I/sh      (21437): type=1400 audit(0.0:12043): avc:  denied  { getattr } for  path="/system/bin/logcat" dev="sda6" ino=309 scontext=u:r:su:s0 tcontext=u:object_r:logcat_exec:s0 tclass=file permissive=1
+I/sh      (21437): type=1400 audit(0.0:12044): avc:  denied  { execute } for  name="logcat" dev="sda6" ino=309 scontext=u:r:su:s0 tcontext=u:object_r:logcat_exec:s0 tclass=file permissive=1

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">API Balance &amp; Usage</string>
+    <string name="header_subtitle">DeepSeek Open Platform · Read-only</string>
+    <string name="language_toggle">中文</string>
+    <string name="language_switch_desc">Switch to Chinese</string>
+
+    <string name="balance_label">Available balance</string>
+    <string name="status_unqueried">Not checked</string>
+    <string name="status_stale">Last result</string>
+    <string name="status_available">Available</string>
+    <string name="status_insufficient">Insufficient</string>
+    <string name="balance_intro">Save an API key to check your balance</string>
+    <string name="amount_placeholder">¥ --</string>
+    <string name="updated_at">Updated %1$s</string>
+    <string name="not_checked">Not checked yet</string>
+    <string name="refresh_balance">Refresh balance</string>
+    <string name="refreshing">Checking…</string>
+    <string name="key_title">API key</string>
+    <string name="key_description">Encrypted on this device with Android Keystore. Sent only to api.deepseek.com for balance queries.</string>
+    <string name="key_hint">sk-...</string>
+    <string name="save_and_query">Save &amp; check</string>
+    <string name="get_key_link">No key? Get one on DeepSeek Open Platform ›</string>
+    <string name="clear_key">Remove saved API key from this device</string>
+    <string name="footer_note">Queries balance and official usage only. No model calls, no model fees.\nUnofficial app. Data is provided by the DeepSeek platform.</string>
+
+    <string name="keep_previous_result">Previous result kept.</string>
+    <string name="balance_no_entries">No balance details</string>
+    <string name="balance_detail_no_entries">The API returned no balance details.</string>
+    <string name="balance_topped">Topped up %1$s</string>
+    <string name="balance_granted">Granted %1$s</string>
+    <string name="balance_pair">%1$s   ·   %2$s</string>
+    <string name="balance_other">Also %1$s (topped up %2$s, granted %3$s)</string>
+
+    <string name="dialog_clear_title">Remove saved key?</string>
+    <string name="dialog_clear_message">The API key and balance cache will be removed from this device. Your key on the DeepSeek platform remains valid.</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_clear">Remove</string>
+    <string name="err_open_key_page">Could not open a browser. Visit platform.deepseek.com to get an API key.</string>
+
+    <string name="validation_key_empty">Enter an API key.</string>
+    <string name="validation_key_length">API key must be 8–512 characters long.</string>
+    <string name="validation_key_chars">API key may only contain visible ASCII characters. Check for spaces or line breaks.</string>
+    <string name="err_key_not_saved">Could not save the key securely (Android Keystore unavailable). Please retry.</string>
+    <string name="err_refresh_without_key">Enter an API key and tap “Save &amp; check” first.</string>
+    <string name="err_key_modified">The key has changed. Tap “Save &amp; check” first.</string>
+
+    <string name="err_unrecognized_data">The service returned unrecognized data. Please try again later.</string>
+    <string name="err_redirect">The API returned a redirect. The request was stopped.</string>
+    <string name="err_balance_key_invalid">The API key is invalid or expired. Check it and try again.</string>
+    <string name="err_balance_insufficient">Insufficient account balance for API calls.</string>
+    <string name="err_balance_forbidden">Not allowed to read this balance. Check which account owns the key.</string>
+    <string name="err_balance_not_found">Balance endpoint not found. Please try again later.</string>
+    <string name="err_rate_limited">Too many requests. Please try again later.</string>
+    <string name="err_service_unavailable">DeepSeek service is temporarily unavailable. Please try again later.</string>
+    <string name="err_http">Request failed (HTTP %1$d).</string>
+    <string name="err_timeout">Request timed out. Check your network and try again.</string>
+    <string name="err_no_network">Cannot reach the network. Check your connection and try again.</string>
+    <string name="err_ssl">Secure connection failed. Check your network or system time.</string>
+    <string name="err_network">Network request failed. Check your connection and try again.</string>
+    <string name="err_response_too_large">The response was too large; reading stopped.</string>
+    <string name="err_generic_query">Check failed. Please try again later.</string>
+
+    <string name="usage_title">Usage</string>
+    <string name="usage_not_connected_short">Not connected</string>
+    <string name="usage_not_connected">Platform usage is not connected. Paste a platform token to load usage.</string>
+    <string name="usage_loading">Loading usage…</string>
+    <string name="usage_period_label">Period</string>
+    <string-array name="usage_periods">
+        <item>Today</item>
+        <item>Yesterday</item>
+        <item>Last 7 days</item>
+        <item>Last 30 days</item>
+        <item>This month</item>
+        <item>Last month</item>
+    </string-array>
+    <string name="usage_cost_label">Spend</string>
+    <string name="usage_requests_label">API requests</string>
+    <string name="usage_tokens_label">Tokens</string>
+    <string name="usage_lifetime">Lifetime spend %1$s</string>
+    <string name="usage_by_type">By call type</string>
+    <string name="usage_breakdown_line">%1$s  ·  %2$s requests  ·  %3$s tokens</string>
+    <string name="usage_breakdown_requests_only">%1$s  ·  %2$s requests</string>
+    <string name="usage_no_data">No usage in the selected period.</string>
+    <string name="usage_data_note">Data may be delayed 5 minutes · Times in GMT+8 · All projects / all API keys</string>
+    <string name="usage_refresh">Refresh usage</string>
+    <string name="usage_token_label">Platform usage token (optional)</string>
+    <string name="usage_token_hint">Paste userToken</string>
+    <string name="usage_token_description">Usage needs the website login token (userToken); an API key cannot read it. It is stored encrypted on this device and used only for usage queries.</string>
+    <string name="usage_save_token">Save &amp; load usage</string>
+    <string name="usage_disconnect">Disconnect usage</string>
+    <string name="usage_open_official">Open official usage page ›</string>
+    <string name="usage_get_token">How to get the token</string>
+    <string name="usage_help_title">How to get the platform usage token</string>
+    <string name="usage_help_body">1. Open platform.deepseek.com/usage in a desktop browser and sign in.\n2. Press F12, open Developer Tools, and select Console.\n3. Paste this command and press Enter:\nJSON.parse(localStorage.getItem(\"userToken\")).value\n4. Copy the long string it prints, return to this app, paste it, and tap “Save &amp; load usage”.\n\nThe platform usage API is not public. The token stays on this device and reads usage allowed by your account.</string>
+    <string name="usage_help_copy">Copy helper command</string>
+    <string name="usage_help_close">Close</string>
+    <string name="usage_help_copied">Helper command copied</string>
+    <string name="usage_disconnect_title">Disconnect platform usage?</string>
+    <string name="usage_disconnect_message">The saved platform token and usage data will be removed from this device. Your API key and balance are unaffected.</string>
+    <string name="usage_token_empty">Enter a platform usage token.</string>
+    <string name="usage_token_length">Platform token length looks wrong. Please check it and retry.</string>
+    <string name="usage_token_chars">Platform token must contain only visible ASCII characters.</string>
+    <string name="usage_token_save_failed">Could not save the platform token securely (Android Keystore unavailable). Please retry.</string>
+    <string name="usage_err_invalid_token">The platform token is invalid or expired. Please get a new one.</string>
+    <string name="usage_err_rate_limited">Platform usage is rate-limited. Please try again later.</string>
+    <string name="usage_err_http">Platform usage request failed (HTTP %1$d).</string>
+    <string name="usage_err_parse">The platform returned unrecognized usage data. Please try again later.</string>
+    <string name="usage_err_browser">Could not open a browser. Visit platform.deepseek.com/usage.</string>
+    <string name="usage_err_generic">Could not load usage. Please try again later.</string>
+
+    <string name="time_format">MMM d, HH:mm</string>
+</resources>

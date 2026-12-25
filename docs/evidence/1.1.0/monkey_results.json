@@ -1,0 +1,22 @@
+{
+  "case": "monkey_350_events",
+  "exit": 0,
+  "pid_before": "19292",
+  "pid_after": "19292",
+  "alive": true,
+  "crash_lines": [],
+  "monkey_tail": [
+    "arg=\"--pct-nav\" mCurArgData=\"null\" mNextArg=11 argwas=\"--pct-nav\" nextarg=\"20\"",
+    "data=\"20\"",
+    "arg=\"--pct-majornav\" mCurArgData=\"null\" mNextArg=13 argwas=\"--pct-majornav\" nextarg=\"10\"",
+    "data=\"10\"",
+    "arg=\"--pct-appswitch\" mCurArgData=\"null\" mNextArg=15 argwas=\"--pct-appswitch\" nextarg=\"0\"",
+    "data=\"0\"",
+    "arg=\"--pct-syskeys\" mCurArgData=\"null\" mNextArg=17 argwas=\"--pct-syskeys\" nextarg=\"0\"",
+    "data=\"0\"",
+    "arg=\"--pct-anyevent\" mCurArgData=\"null\" mNextArg=19 argwas=\"--pct-anyevent\" nextarg=\"5\"",
+    "data=\"5\"",
+    "Events injected: 350",
+    "## Network stats: elapsed time=6956ms (0ms mobile, 0ms wifi, 6956ms not connected)"
+  ]
+}

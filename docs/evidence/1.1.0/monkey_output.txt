@@ -1,0 +1,63 @@
+  bash arg: -p
+  bash arg: com.apibalance.app.debug
+  bash arg: -s
+  bash arg: 20261225
+  bash arg: --throttle
+  bash arg: 45
+  bash arg: --pct-touch
+  bash arg: 55
+  bash arg: --pct-motion
+  bash arg: 10
+  bash arg: --pct-nav
+  bash arg: 20
+  bash arg: --pct-majornav
+  bash arg: 10
+  bash arg: --pct-appswitch
+  bash arg: 0
+  bash arg: --pct-syskeys
+  bash arg: 0
+  bash arg: --pct-anyevent
+  bash arg: 5
+  bash arg: 350
+args: [-p, com.apibalance.app.debug, -s, 20261225, --throttle, 45, --pct-touch, 55, --pct-motion, 10, --pct-nav, 20, --pct-majornav, 10, --pct-appswitch, 0, --pct-syskeys, 0, --pct-anyevent, 5, 350]
+ arg: "-p"
+ arg: "com.apibalance.app.debug"
+ arg: "-s"
+ arg: "20261225"
+ arg: "--throttle"
+ arg: "45"
+ arg: "--pct-touch"
+ arg: "55"
+ arg: "--pct-motion"
+ arg: "10"
+ arg: "--pct-nav"
+ arg: "20"
+ arg: "--pct-majornav"
+ arg: "10"
+ arg: "--pct-appswitch"
+ arg: "0"
+ arg: "--pct-syskeys"
+ arg: "0"
+ arg: "--pct-anyevent"
+ arg: "5"
+ arg: "350"
+data="com.apibalance.app.debug"
+data="20261225"
+arg="--throttle" mCurArgData="null" mNextArg=5 argwas="--throttle" nextarg="45"
+data="45"
+arg="--pct-touch" mCurArgData="null" mNextArg=7 argwas="--pct-touch" nextarg="55"
+data="55"
+arg="--pct-motion" mCurArgData="null" mNextArg=9 argwas="--pct-motion" nextarg="10"
+data="10"
+arg="--pct-nav" mCurArgData="null" mNextArg=11 argwas="--pct-nav" nextarg="20"
+data="20"
+arg="--pct-majornav" mCurArgData="null" mNextArg=13 argwas="--pct-majornav" nextarg="10"
+data="10"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=15 argwas="--pct-appswitch" nextarg="0"
+data="0"
+arg="--pct-syskeys" mCurArgData="null" mNextArg=17 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--pct-anyevent" mCurArgData="null" mNextArg=19 argwas="--pct-anyevent" nextarg="5"
+data="5"
+Events injected: 350
+## Network stats: elapsed time=6956ms (0ms mobile, 0ms wifi, 6956ms not connected)

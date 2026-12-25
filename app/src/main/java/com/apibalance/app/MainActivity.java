@@ -2,9 +2,12 @@ package com.apibalance.app;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -25,7 +28,11 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ArrayAdapter;
+import android.widget.AdapterView;
+import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -49,9 +56,15 @@ import java.security.UnrecoverableKeyException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Calendar;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.TimeZone;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.regex.Pattern;
@@ -71,17 +84,34 @@ public final class MainActivity extends Activity {
     private static final String PREF_KEY_ID = "cache_key_id";
     private static final String SECURE_PREFS = "secure_credentials";
     private static final String SECURE_ENTRY = "api_key";
+    private static final String USAGE_SECURE_ENTRY = "usage_token";
     private static final String KEY_ALIAS = "apibalance_api_key_v1";
+    private static final String USAGE_KEY_ALIAS = "apibalance_usage_token_v1";
+    private static final String SETTINGS_PREFS = "app_settings";
+    private static final String PREF_LANGUAGE = "language";
+    private static final String PREF_USAGE_RANGE = "usage_range";
     private static final long AUTO_REFRESH_MS = 5 * 60 * 1000L;
     private static final int MAX_RESPONSE_BYTES = 128 * 1024;
     private static final int MAX_AMOUNT_DIGITS = 24;
     private static final int MAX_AMOUNT_FRACTION_DIGITS = 12;
     private static final int MAX_BALANCE_ENTRIES = 32;
+    private static final int MAX_USAGE_TOKEN_LENGTH = 8192;
+    private static final int DEFAULT_USAGE_RANGE = 3;
+    private static final int USAGE_PERIOD_COUNT = 6;
     private static final int CACHE_SALT_BYTES = 16;
     private static final Pattern AMOUNT_PATTERN = Pattern.compile(
             "\\d{1," + MAX_AMOUNT_DIGITS + "}(?:\\.\\d{1," + MAX_AMOUNT_FRACTION_DIGITS + "})?");
+    private static final Pattern USAGE_AMOUNT_PATTERN = Pattern.compile(
+            "-?\\d{1," + MAX_AMOUNT_DIGITS + "}(?:\\.\\d{1," + MAX_AMOUNT_FRACTION_DIGITS + "})?");
     private static final Pattern CURRENCY_PATTERN = Pattern.compile("[A-Z]{2,8}");
     private static final String KEY_PAGE = "https://platform.deepseek.com/api_keys";
+    private static final String USAGE_PAGE = "https://platform.deepseek.com/usage";
+    private static final String USAGE_AMOUNT_PATH = "/usage/by_api_key/amount";
+    private static final String USAGE_COST_PATH = "/usage/by_api_key/cost";
+    private static final String USAGE_SUMMARY_PATH = "/users/get_user_summary";
+    private static final String TOKEN_HELPER_COMMAND =
+            "JSON.parse(localStorage.getItem('userToken')).value";
+    private static final long GMT8_OFFSET_SECONDS = 8L * 60L * 60L;
 
     private android.widget.ScrollView scrollView;
     private EditText etKey;
@@ -93,7 +123,24 @@ public final class MainActivity extends Activity {
     private Button btnSave;
     private Button btnGetKey;
     private Button btnClear;
+    private Button btnLanguage;
+    private TextView tvUsageUpdated;
+    private TextView tvUsageLifetime;
+    private TextView tvUsageCost;
+    private TextView tvUsageRequests;
+    private TextView tvUsageTokens;
+    private TextView tvUsageBreakdownTitle;
+    private TextView tvUsageBreakdown;
+    private TextView tvUsageStatus;
+    private EditText etUsageToken;
+    private Spinner spinnerUsagePeriod;
+    private Button btnUsageRefresh;
+    private Button btnUsageSave;
+    private Button btnUsageDisconnect;
+    private Button btnUsageOpen;
+    private Button btnUsageHelp;
     private SharedPreferences prefs;
+    private SharedPreferences settingsPrefs;
     private ExecutorService io;
     private Handler ui;
 
@@ -102,9 +149,28 @@ public final class MainActivity extends Activity {
     private long lastUpdated;
     private long lastAttemptAt;
     private boolean loading;
+    private String savedUsageToken;
+    private boolean usageLoading;
+    private int usageRangeIndex = DEFAULT_USAGE_RANGE;
+    private UsageData currentUsage;
 
     /** Small holder so focus can scroll the key form into view. */
     private View keyContainer;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        SharedPreferences storedSettings = newBase.getSharedPreferences(SETTINGS_PREFS, MODE_PRIVATE);
+        String language = storedSettings.getString(PREF_LANGUAGE, null);
+        if (language == null) {
+            language = "zh".equalsIgnoreCase(newBase.getResources().getConfiguration().locale.getLanguage())
+                    ? "zh" : "en";
+        }
+        Locale locale = new Locale(language);
+        Locale.setDefault(locale);
+        Configuration configuration = new Configuration(newBase.getResources().getConfiguration());
+        configuration.setLocale(locale);
+        super.attachBaseContext(newBase.createConfigurationContext(configuration));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -126,7 +192,24 @@ public final class MainActivity extends Activity {
         btnSave = findViewById(R.id.btnSave);
         btnGetKey = findViewById(R.id.btnGetKey);
         btnClear = findViewById(R.id.btnClear);
+        btnLanguage = findViewById(R.id.btnLanguage);
         keyContainer = findViewById(R.id.keyCard);
+        tvUsageUpdated = findViewById(R.id.tvUsageUpdated);
+        tvUsageLifetime = findViewById(R.id.tvUsageLifetime);
+        tvUsageCost = findViewById(R.id.tvUsageCost);
+        tvUsageRequests = findViewById(R.id.tvUsageRequests);
+        tvUsageTokens = findViewById(R.id.tvUsageTokens);
+        tvUsageBreakdownTitle = findViewById(R.id.tvUsageBreakdownTitle);
+        tvUsageBreakdown = findViewById(R.id.tvUsageBreakdown);
+        tvUsageStatus = findViewById(R.id.tvUsageStatus);
+        etUsageToken = findViewById(R.id.etUsageToken);
+        spinnerUsagePeriod = findViewById(R.id.spinnerUsagePeriod);
+        btnUsageRefresh = findViewById(R.id.btnUsageRefresh);
+        btnUsageSave = findViewById(R.id.btnUsageSave);
+        btnUsageDisconnect = findViewById(R.id.btnUsageDisconnect);
+        btnUsageOpen = findViewById(R.id.btnUsageOpen);
+        btnUsageHelp = findViewById(R.id.btnUsageHelp);
+        settingsPrefs = getSharedPreferences(SETTINGS_PREFS, MODE_PRIVATE);
 
         savedKey = loadSecret();
         if (savedKey != null) {
@@ -138,9 +221,29 @@ public final class MainActivity extends Activity {
         } else {
             resetDisplay();
         }
+        usageRangeIndex = Math.max(0, Math.min(USAGE_PERIOD_COUNT - 1,
+                settingsPrefs.getInt(PREF_USAGE_RANGE, DEFAULT_USAGE_RANGE)));
+        ArrayAdapter<String> periodAdapter = new ArrayAdapter<>(
+                this, android.R.layout.simple_spinner_item,
+                getResources().getStringArray(R.array.usage_periods));
+        periodAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerUsagePeriod.setAdapter(periodAdapter);
+        spinnerUsagePeriod.setSelection(usageRangeIndex, false);
+        savedUsageToken = loadUsageToken();
+        if (savedUsageToken != null) {
+            etUsageToken.setText(savedUsageToken);
+            etUsageToken.setSelection(savedUsageToken.length());
+        }
         updateKeyUi();
+        updateUsageUi();
         setBusy(false);
         setupListeners();
+        if (savedUsageToken != null) {
+            loadUsage();
+        }
+        if (savedInstanceState != null) {
+            scrollView.post(() -> scrollView.scrollTo(0, 0));
+        }
     }
 
     private void configureWindow() {
@@ -160,6 +263,29 @@ public final class MainActivity extends Activity {
         btnSave.setOnClickListener(v -> saveAndQuery());
         btnGetKey.setOnClickListener(v -> openKeyPage());
         btnClear.setOnClickListener(v -> confirmClear());
+        btnLanguage.setOnClickListener(v -> toggleLanguage());
+        btnUsageRefresh.setOnClickListener(v -> loadUsage());
+        btnUsageSave.setOnClickListener(v -> saveUsageTokenAndQuery());
+        btnUsageDisconnect.setOnClickListener(v -> confirmDisconnectUsage());
+        btnUsageOpen.setOnClickListener(v -> openUsagePage());
+        btnUsageHelp.setOnClickListener(v -> showUsageHelp());
+        spinnerUsagePeriod.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, android.view.View view, int position, long id) {
+                if (position == usageRangeIndex) {
+                    return;
+                }
+                usageRangeIndex = position;
+                settingsPrefs.edit().putInt(PREF_USAGE_RANGE, usageRangeIndex).apply();
+                if (savedUsageToken != null) {
+                    loadUsage();
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+            }
+        });
         etKey.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 saveAndQuery();
@@ -176,6 +302,24 @@ public final class MainActivity extends Activity {
                 }, 250);
             }
         });
+        etUsageToken.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                saveUsageTokenAndQuery();
+                return true;
+            }
+            return false;
+        });
+    }
+
+    private boolean isEnglish() {
+        return "en".equalsIgnoreCase(getResources().getConfiguration().locale.getLanguage());
+    }
+
+    private void toggleLanguage() {
+        settingsPrefs.edit().putString(PREF_LANGUAGE, isEnglish() ? "zh" : "en").apply();
+        btnLanguage.clearFocus();
+        scrollView.scrollTo(0, 0);
+        recreate();
     }
 
     @Override
@@ -197,12 +341,12 @@ public final class MainActivity extends Activity {
         }
         String typed = normalize(etKey.getText().toString());
         if (savedKey == null) {
-            showMessage("请先填写 API 密钥并点击「保存并查询」。", true);
+            showMessage(getString(R.string.err_refresh_without_key), true);
             etKey.requestFocus();
             return;
         }
         if (!typed.equals(savedKey)) {
-            showMessage("密钥有修改，请先点击「保存并查询」。", true);
+            showMessage(getString(R.string.err_key_modified), true);
             etKey.requestFocus();
             return;
         }
@@ -221,7 +365,7 @@ public final class MainActivity extends Activity {
             return;
         }
         if (!saveSecret(key)) {
-            showMessage("无法安全保存密钥（系统密钥库不可用），请重试。", true);
+            showMessage(getString(R.string.err_key_not_saved), true);
             return;
         }
         boolean changed = !key.equals(savedKey);
@@ -243,7 +387,7 @@ public final class MainActivity extends Activity {
         loading = true;
         lastAttemptAt = System.currentTimeMillis();
         setBusy(true);
-        showMessage("正在查询…", false);
+        showMessage(getString(R.string.refreshing), false);
 
         io.execute(() -> {
             try {
@@ -259,12 +403,12 @@ public final class MainActivity extends Activity {
                     }
                     long now = System.currentTimeMillis();
                     renderBalance(response.balance);
-                    tvUpdated.setText("更新于 " + formatTime(now));
+                    tvUpdated.setText(getString(R.string.updated_at, formatTime(now)));
                     currentPayload = response.payload;
                     lastUpdated = now;
                     try {
                         String salt = randomSalt();
-                        String encryptedPayload = encryptForStorage(response.payload);
+                        String encryptedPayload = encryptForStorage(KEY_ALIAS, response.payload);
                         prefs.edit()
                                 .putString(PREF_CACHE, encryptedPayload)
                                 .putLong(PREF_TIME, now)
@@ -295,7 +439,7 @@ public final class MainActivity extends Activity {
                     loading = false;
                     setBusy(false);
                     if (key.equals(savedKey)) {
-                        showQueryFailure("查询失败，请稍后重试。");
+                        showQueryFailure(getString(R.string.err_generic_query));
                     }
                 });
             }
@@ -308,7 +452,7 @@ public final class MainActivity extends Activity {
         btnGetKey.setEnabled(!busy);
         etKey.setEnabled(!busy);
         btnClear.setEnabled(!busy);
-        btnRefresh.setText(busy ? "查询中…" : "刷新余额");
+        btnRefresh.setText(busy ? R.string.refreshing : R.string.refresh_balance);
         btnRefresh.setAlpha(busy ? 0.65f : 1f);
         btnSave.setAlpha(busy ? 0.55f : 1f);
         btnClear.setAlpha(busy || savedKey == null ? 0.4f : 1f);
@@ -324,8 +468,8 @@ public final class MainActivity extends Activity {
             showMessage(message, true);
             return;
         }
-        showMessage(message + " 已保留上次查询结果。", true);
-        tvStatus.setText("上次结果");
+        showMessage(message + " " + getString(R.string.keep_previous_result), true);
+        tvStatus.setText(R.string.status_stale);
         tvStatus.setBackgroundResource(R.drawable.bg_pill_idle);
         tvStatus.setTextColor(getColor(R.color.idle_text));
     }
@@ -333,14 +477,14 @@ public final class MainActivity extends Activity {
     private void resetDisplay() {
         currentPayload = null;
         lastUpdated = 0;
-        tvAmount.setText("¥ --");
+        tvAmount.setText(R.string.amount_placeholder);
         tvAmount.setTextSize(TypedValue.COMPLEX_UNIT_SP, 40);
-        tvDetail.setText("保存 API 密钥后即可查询余额");
+        tvDetail.setText(R.string.balance_intro);
         tvDetail.setTextColor(getColor(R.color.text_secondary));
-        tvStatus.setText("未查询");
+        tvStatus.setText(R.string.status_unqueried);
         tvStatus.setBackgroundResource(R.drawable.bg_pill_idle);
         tvStatus.setTextColor(getColor(R.color.idle_text));
-        tvUpdated.setText("尚未查询");
+        tvUpdated.setText(R.string.not_checked);
     }
 
     private boolean restoreCache(String key) {
@@ -359,12 +503,12 @@ public final class MainActivity extends Activity {
             if (encryptedPayload == null || time <= 0L) {
                 return false;
             }
-            String payload = decryptForStorage(encryptedPayload);
+            String payload = decryptForStorage(KEY_ALIAS, encryptedPayload);
             BalanceData data = parseBalance(payload);
             currentPayload = payload;
             lastUpdated = time;
             renderBalance(data);
-            tvUpdated.setText("更新于 " + formatTime(time));
+            tvUpdated.setText(getString(R.string.updated_at, formatTime(time)));
             return true;
         } catch (Exception e) {
             // A malformed, tampered, or incompatible cache must never block startup.
@@ -396,7 +540,7 @@ public final class MainActivity extends Activity {
         }
 
         if (primary == null) {
-            tvAmount.setText("暂无余额明细");
+            tvAmount.setText(R.string.balance_no_entries);
             tvAmount.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
         } else {
             renderAmount(primary);
@@ -404,15 +548,18 @@ public final class MainActivity extends Activity {
 
         StringBuilder detail = new StringBuilder();
         if (primary == null) {
-            detail.append("接口没有返回余额明细。");
+            detail.append(getString(R.string.balance_detail_no_entries));
         } else {
-            detail.append("充值 ").append(money(primary.currency, primary.toppedUp))
-                    .append("   ·   赠送 ").append(money(primary.currency, primary.granted));
+            String topped = getString(R.string.balance_topped, money(primary.currency, primary.toppedUp));
+            String granted = getString(R.string.balance_granted, money(primary.currency, primary.granted));
+            detail.append(getString(R.string.balance_pair, topped, granted));
             for (BalanceEntry entry : data.balances) {
                 if (entry != primary) {
-                    detail.append('\n').append("另有 ").append(money(entry.currency, entry.total))
-                            .append("（充值 ").append(money(entry.currency, entry.toppedUp))
-                            .append("，赠送 ").append(money(entry.currency, entry.granted)).append("）");
+                    detail.append('\n').append(getString(
+                            R.string.balance_other,
+                            money(entry.currency, entry.total),
+                            money(entry.currency, entry.toppedUp),
+                            money(entry.currency, entry.granted)));
                 }
             }
         }
@@ -420,11 +567,11 @@ public final class MainActivity extends Activity {
         tvDetail.setTextColor(getColor(R.color.text_secondary));
 
         if (data.available) {
-            tvStatus.setText("可调用");
+            tvStatus.setText(R.string.status_available);
             tvStatus.setBackgroundResource(R.drawable.bg_pill_ok);
             tvStatus.setTextColor(getColor(R.color.ok_text));
         } else {
-            tvStatus.setText("余额不足");
+            tvStatus.setText(R.string.status_insufficient);
             tvStatus.setBackgroundResource(R.drawable.bg_pill_low);
             tvStatus.setTextColor(getColor(R.color.low_text));
         }
@@ -454,10 +601,10 @@ public final class MainActivity extends Activity {
             return;
         }
         new AlertDialog.Builder(this)
-                .setTitle("清除本机密钥？")
-                .setMessage("API 密钥和余额缓存会从本机删除。你在 DeepSeek 平台创建的密钥仍然有效。")
-                .setNegativeButton("取消", null)
-                .setPositiveButton("清除", (dialog, which) -> {
+                .setTitle(R.string.dialog_clear_title)
+                .setMessage(R.string.dialog_clear_message)
+                .setNegativeButton(R.string.dialog_cancel, null)
+                .setPositiveButton(R.string.dialog_clear, (dialog, which) -> {
                     clearSecret();
                     savedKey = null;
                     clearCacheState();
@@ -476,14 +623,238 @@ public final class MainActivity extends Activity {
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(KEY_PAGE)));
         } catch (Exception e) {
-            showMessage("无法打开浏览器，请手动访问 platform.deepseek.com 获取 API 密钥。", true);
+            showMessage(getString(R.string.err_open_key_page), true);
         }
     }
 
+    private void updateUsageUi() {
+        boolean hasToken = savedUsageToken != null;
+        btnUsageDisconnect.setVisibility(hasToken ? View.VISIBLE : View.GONE);
+        btnUsageDisconnect.setEnabled(hasToken && !usageLoading);
+        btnUsageRefresh.setEnabled(hasToken && !usageLoading);
+        btnUsageSave.setEnabled(!usageLoading);
+        spinnerUsagePeriod.setEnabled(hasToken && !usageLoading);
+        btnUsageRefresh.setText(usageLoading ? R.string.usage_loading : R.string.usage_refresh);
+        if (!hasToken) {
+            currentUsage = null;
+            tvUsageUpdated.setText(R.string.usage_not_connected_short);
+            tvUsageLifetime.setVisibility(View.GONE);
+            tvUsageCost.setText("--");
+            tvUsageRequests.setText("--");
+            tvUsageTokens.setText("--");
+            tvUsageBreakdownTitle.setVisibility(View.GONE);
+            tvUsageBreakdown.setVisibility(View.GONE);
+            showUsageStatus(getString(R.string.usage_not_connected), false);
+        }
+    }
+
+    private void showUsageStatus(String message, boolean error) {
+        tvUsageStatus.setVisibility(View.VISIBLE);
+        tvUsageStatus.setText(message);
+        tvUsageStatus.setTextColor(getColor(error ? R.color.danger : R.color.text_secondary));
+    }
+
+    private String validateUsageToken(String token) {
+        if (token.isEmpty()) {
+            return getString(R.string.usage_token_empty);
+        }
+        if (token.length() < 16 || token.length() > MAX_USAGE_TOKEN_LENGTH) {
+            return getString(R.string.usage_token_length);
+        }
+        for (int i = 0; i < token.length(); i++) {
+            char c = token.charAt(i);
+            if (c < 33 || c > 126) {
+                return getString(R.string.usage_token_chars);
+            }
+        }
+        return null;
+    }
+
+    private void saveUsageTokenAndQuery() {
+        if (usageLoading) {
+            return;
+        }
+        String token = normalize(etUsageToken.getText().toString());
+        String problem = validateUsageToken(token);
+        if (problem != null) {
+            showUsageStatus(problem, true);
+            etUsageToken.requestFocus();
+            return;
+        }
+        if (!saveUsageToken(token)) {
+            showUsageStatus(getString(R.string.usage_token_save_failed), true);
+            return;
+        }
+        savedUsageToken = token;
+        hideKeyboardFrom(etUsageToken);
+        etUsageToken.clearFocus();
+        updateUsageUi();
+        loadUsage();
+    }
+
+    private void loadUsage() {
+        if (usageLoading) {
+            return;
+        }
+        final String token = savedUsageToken;
+        if (token == null) {
+            updateUsageUi();
+            return;
+        }
+        usageLoading = true;
+        updateUsageUi();
+        showUsageStatus(getString(R.string.usage_loading), false);
+        final int rangeIndex = usageRangeIndex;
+        io.execute(() -> {
+            try {
+                final UsageData data = fetchUsage(token, rangeIndex);
+                ui.post(() -> {
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    usageLoading = false;
+                    if (!token.equals(savedUsageToken)) {
+                        updateUsageUi();
+                        return;
+                    }
+                    renderUsage(data);
+                    tvUsageUpdated.setText(getString(R.string.updated_at, formatTime(System.currentTimeMillis())));
+                    tvUsageStatus.setVisibility(View.GONE);
+                    updateUsageUi();
+                });
+            } catch (final ApiException e) {
+                ui.post(() -> {
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    usageLoading = false;
+                    updateUsageUi();
+                    if (token.equals(savedUsageToken)) {
+                        showUsageStatus(e.getMessage(), true);
+                    }
+                });
+            } catch (Throwable ignored) {
+                ui.post(() -> {
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    usageLoading = false;
+                    updateUsageUi();
+                    if (token.equals(savedUsageToken)) {
+                        showUsageStatus(getString(R.string.usage_err_generic), true);
+                    }
+                });
+            }
+        });
+    }
+
+    private void renderUsage(UsageData data) {
+        currentUsage = data;
+        tvUsageCost.setText(formatUsageMoney(data.currency, data.cost));
+        tvUsageRequests.setText(String.format(Locale.US, "%,d", data.requests));
+        tvUsageTokens.setText(String.format(Locale.US, "%,d", data.tokens));
+        if (data.lifetimeCost != null) {
+            tvUsageLifetime.setVisibility(View.VISIBLE);
+            tvUsageLifetime.setText(getString(
+                    R.string.usage_lifetime, formatUsageMoney(data.currency, data.lifetimeCost)));
+        } else {
+            tvUsageLifetime.setVisibility(View.GONE);
+        }
+
+        List<ModelUsage> ordered = new ArrayList<>(data.models.values());
+        Collections.sort(ordered, (a, b) -> {
+            int byTokens = Long.compare(b.tokens, a.tokens);
+            if (byTokens != 0) {
+                return byTokens;
+            }
+            int byRequests = Long.compare(b.requests, a.requests);
+            if (byRequests != 0) {
+                return byRequests;
+            }
+            return a.name.compareTo(b.name);
+        });
+
+        tvUsageBreakdownTitle.setVisibility(View.VISIBLE);
+        tvUsageBreakdown.setVisibility(View.VISIBLE);
+        if (ordered.isEmpty()) {
+            tvUsageBreakdown.setText(R.string.usage_no_data);
+            return;
+        }
+        StringBuilder out = new StringBuilder();
+        for (ModelUsage model : ordered) {
+            if (model.requests == 0 && model.tokens == 0) {
+                continue;
+            }
+            if (out.length() > 0) {
+                out.append('\n');
+            }
+            if (model.tokens > 0) {
+                out.append(getString(
+                        R.string.usage_breakdown_line,
+                        model.name,
+                        String.format(Locale.US, "%,d", model.requests),
+                        String.format(Locale.US, "%,d", model.tokens)));
+            } else {
+                out.append(getString(
+                        R.string.usage_breakdown_requests_only,
+                        model.name,
+                        String.format(Locale.US, "%,d", model.requests)));
+            }
+        }
+        tvUsageBreakdown.setText(out.length() == 0 ? getString(R.string.usage_no_data) : out.toString());
+    }
+
+    private void confirmDisconnectUsage() {
+        if (usageLoading) {
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.usage_disconnect_title)
+                .setMessage(R.string.usage_disconnect_message)
+                .setNegativeButton(R.string.dialog_cancel, null)
+                .setPositiveButton(R.string.usage_disconnect, (dialog, which) -> {
+                    clearUsageToken();
+                    savedUsageToken = null;
+                    currentUsage = null;
+                    etUsageToken.setText("");
+                    etUsageToken.clearFocus();
+                    hideKeyboardFrom(etUsageToken);
+                    updateUsageUi();
+                })
+                .show();
+    }
+
+    private void openUsagePage() {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(USAGE_PAGE)));
+        } catch (Exception e) {
+            showUsageStatus(getString(R.string.usage_err_browser), true);
+        }
+    }
+
+    private void showUsageHelp() {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.usage_help_title)
+                .setMessage(R.string.usage_help_body)
+                .setNegativeButton(R.string.usage_help_close, null)
+                .setPositiveButton(R.string.usage_help_copy, (dialog, which) -> {
+                    ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (clipboard != null) {
+                        clipboard.setPrimaryClip(ClipData.newPlainText("userToken command", TOKEN_HELPER_COMMAND));
+                        Toast.makeText(this, R.string.usage_help_copied, Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .show();
+    }
+
     private void hideKeyboard() {
+        hideKeyboardFrom(etKey);
+    }
+
+    private void hideKeyboardFrom(View view) {
         InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-        if (imm != null) {
-            imm.hideSoftInputFromWindow(etKey.getWindowToken(), 0);
+        if (imm != null && view != null && view.getWindowToken() != null) {
+            imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
         }
     }
 
@@ -491,17 +862,17 @@ public final class MainActivity extends Activity {
         return value == null ? "" : value.trim();
     }
 
-    private static String validateKey(String key) {
+    private String validateKey(String key) {
         if (key.isEmpty()) {
-            return "请输入 API 密钥。";
+            return getString(R.string.validation_key_empty);
         }
         if (key.length() < 8 || key.length() > 512) {
-            return "API 密钥长度应为 8–512 个字符。";
+            return getString(R.string.validation_key_length);
         }
         for (int i = 0; i < key.length(); i++) {
             char c = key.charAt(i);
             if (c < 33 || c > 126) {
-                return "API 密钥只能包含可见英文字符，请检查空格或换行。";
+                return getString(R.string.validation_key_chars);
             }
         }
         return null;
@@ -528,8 +899,8 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private static String formatTime(long at) {
-        return new SimpleDateFormat("MM月dd日 HH:mm", Locale.CHINA).format(new Date(at));
+    private String formatTime(long at) {
+        return new SimpleDateFormat(getString(R.string.time_format), Locale.getDefault()).format(new Date(at));
     }
 
     private static String formatAmount(BigDecimal value) {
@@ -603,7 +974,31 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private static ApiResponse fetchBalance(String apiKey) throws ApiException {
+    private static final class ModelUsage {
+        final String name;
+        long requests;
+        long tokens;
+        BigDecimal cost = BigDecimal.ZERO;
+
+        ModelUsage(String name) {
+            this.name = name;
+        }
+    }
+
+    private static final class UsageData {
+        String currency;
+        long requests;
+        long tokens;
+        BigDecimal cost = BigDecimal.ZERO;
+        BigDecimal lifetimeCost;
+        final Map<String, ModelUsage> models = new HashMap<>();
+
+        UsageData(String currency) {
+            this.currency = currency;
+        }
+    }
+
+    private ApiResponse fetchBalance(String apiKey) throws ApiException {
         HttpURLConnection connection = null;
         try {
             connection = (HttpURLConnection) new URL(BuildConfig.BALANCE_API_URL).openConnection();
@@ -623,40 +1018,40 @@ public final class MainActivity extends Activity {
                     BalanceData balance = parseBalance(payload);
                     return new ApiResponse(balance, payload);
                 } catch (JSONException e) {
-                    throw new ApiException("服务返回的数据无法识别，请稍后重试。");
+                    throw new ApiException(getString(R.string.err_unrecognized_data));
                 }
             }
 
             if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
-                throw new ApiException("接口返回了重定向，已拒绝继续请求。");
+                throw new ApiException(getString(R.string.err_redirect));
             }
             switch (code) {
                 case 401:
-                    throw new ApiException("API 密钥无效或已失效，请检查后重试。");
+                    throw new ApiException(getString(R.string.err_balance_key_invalid));
                 case 402:
-                    throw new ApiException("账户余额不足，暂时无法调用 API。");
+                    throw new ApiException(getString(R.string.err_balance_insufficient));
                 case 403:
-                    throw new ApiException("无权查询余额，请确认密钥所属账户。");
+                    throw new ApiException(getString(R.string.err_balance_forbidden));
                 case 404:
-                    throw new ApiException("余额接口不存在，请稍后重试。");
+                    throw new ApiException(getString(R.string.err_balance_not_found));
                 case 429:
-                    throw new ApiException("请求过于频繁，请稍后再试。");
+                    throw new ApiException(getString(R.string.err_rate_limited));
                 default:
                     if (code >= 500) {
-                        throw new ApiException("DeepSeek 服务暂时不可用，请稍后再试。");
+                        throw new ApiException(getString(R.string.err_service_unavailable));
                     }
-                    throw new ApiException("查询失败（HTTP " + code + "）。");
+                    throw new ApiException(getString(R.string.err_http, code));
             }
         } catch (ApiException e) {
             throw e;
         } catch (SocketTimeoutException e) {
-            throw new ApiException("请求超时，请检查网络后重试。");
+            throw new ApiException(getString(R.string.err_timeout));
         } catch (UnknownHostException e) {
-            throw new ApiException("无法连接网络，请检查网络后重试。");
+            throw new ApiException(getString(R.string.err_no_network));
         } catch (SSLException e) {
-            throw new ApiException("安全连接失败，请检查网络或系统时间。");
+            throw new ApiException(getString(R.string.err_ssl));
         } catch (IOException e) {
-            throw new ApiException("网络请求失败，请检查网络后重试。");
+            throw new ApiException(getString(R.string.err_network));
         } finally {
             if (connection != null) {
                 connection.disconnect();
@@ -664,17 +1059,417 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private static String readBody(InputStream input) throws IOException, ApiException {
+    private String readBody(InputStream input) throws IOException, ApiException {
         try (InputStream in = input; ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             byte[] buffer = new byte[4096];
             int read;
             while ((read = in.read(buffer)) != -1) {
                 if (out.size() + read > MAX_RESPONSE_BYTES) {
-                    throw new ApiException("接口返回内容过大，已停止读取。");
+                    throw new ApiException(getString(R.string.err_response_too_large));
                 }
                 out.write(buffer, 0, read);
             }
             return out.toString("UTF-8");
+        }
+    }
+
+    private UsageData fetchUsage(String token, int rangeIndex) throws ApiException {
+        long[] range = usageRange(rangeIndex);
+        String query = "?start=" + range[0] + "&end=" + range[1] + "&tz=" + GMT8_OFFSET_SECONDS;
+        JSONObject amountRoot = fetchPlatformJson(BuildConfig.USAGE_API_BASE + USAGE_AMOUNT_PATH + query, token);
+        JSONObject costRoot = fetchPlatformJson(BuildConfig.USAGE_API_BASE + USAGE_COST_PATH + query, token);
+        UsageData data = parseUsagePayloads(amountRoot, costRoot, range[0], range[1]);
+        try {
+            data.lifetimeCost = parseLifetimeCost(
+                    fetchPlatformJson(BuildConfig.USAGE_API_BASE + USAGE_SUMMARY_PATH, token));
+        } catch (Exception ignored) {
+            data.lifetimeCost = null;
+        }
+        return data;
+    }
+
+    private JSONObject fetchPlatformJson(String url, String token) throws ApiException {
+        HttpURLConnection connection = null;
+        try {
+            connection = (HttpURLConnection) new URL(url).openConnection();
+            connection.setRequestMethod("GET");
+            connection.setConnectTimeout(15000);
+            connection.setReadTimeout(15000);
+            connection.setInstanceFollowRedirects(false);
+            connection.setUseCaches(false);
+            connection.setRequestProperty("Accept", "application/json, text/plain, */*");
+            connection.setRequestProperty("Accept-Language",
+                    isEnglish() ? "en-US,en;q=0.9,zh-CN;q=0.8" : "zh-CN,zh;q=0.9,en;q=0.8");
+            connection.setRequestProperty("Authorization", "Bearer " + token);
+            connection.setRequestProperty("Origin", "https://platform.deepseek.com");
+            connection.setRequestProperty("Referer", USAGE_PAGE);
+            connection.setRequestProperty("User-Agent",
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                            + "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36");
+
+            int code = connection.getResponseCode();
+            if (code == 200) {
+                String body = readBody(connection.getInputStream());
+                try {
+                    return new JSONObject(body);
+                } catch (JSONException e) {
+                    throw new ApiException(getString(R.string.usage_err_parse));
+                }
+            }
+            if (code == 401 || code == 403) {
+                throw new ApiException(getString(R.string.usage_err_invalid_token));
+            }
+            if (code == 429) {
+                throw new ApiException(getString(R.string.usage_err_rate_limited));
+            }
+            throw new ApiException(getString(R.string.usage_err_http, code));
+        } catch (ApiException e) {
+            throw e;
+        } catch (SocketTimeoutException e) {
+            throw new ApiException(getString(R.string.err_timeout));
+        } catch (UnknownHostException e) {
+            throw new ApiException(getString(R.string.err_no_network));
+        } catch (SSLException e) {
+            throw new ApiException(getString(R.string.err_ssl));
+        } catch (IOException e) {
+            throw new ApiException(getString(R.string.err_network));
+        } finally {
+            if (connection != null) {
+                connection.disconnect();
+            }
+        }
+    }
+
+    private static long[] usageRange(int index) {
+        TimeZone zone = TimeZone.getTimeZone("GMT+8");
+        Calendar today = Calendar.getInstance(zone);
+        today.set(Calendar.HOUR_OF_DAY, 0);
+        today.set(Calendar.MINUTE, 0);
+        today.set(Calendar.SECOND, 0);
+        today.set(Calendar.MILLISECOND, 0);
+        Calendar start = (Calendar) today.clone();
+        Calendar end = (Calendar) today.clone();
+        switch (index) {
+            case 0: // Today
+                end.add(Calendar.DAY_OF_MONTH, 1);
+                break;
+            case 1: // Yesterday
+                start.add(Calendar.DAY_OF_MONTH, -1);
+                break;
+            case 2: // Last 7 days, including today
+                start.add(Calendar.DAY_OF_MONTH, -6);
+                end.add(Calendar.DAY_OF_MONTH, 1);
+                break;
+            case 3: // Last 30 days, including today
+                start.add(Calendar.DAY_OF_MONTH, -29);
+                end.add(Calendar.DAY_OF_MONTH, 1);
+                break;
+            case 4: // This month
+                start.set(Calendar.DAY_OF_MONTH, 1);
+                end = (Calendar) start.clone();
+                end.add(Calendar.MONTH, 1);
+                break;
+            case 5: // Last month
+                start.set(Calendar.DAY_OF_MONTH, 1);
+                end = (Calendar) start.clone();
+                start.add(Calendar.MONTH, -1);
+                break;
+            default:
+                start.add(Calendar.DAY_OF_MONTH, -29);
+                end.add(Calendar.DAY_OF_MONTH, 1);
+                break;
+        }
+        return new long[] {start.getTimeInMillis() / 1000L, end.getTimeInMillis() / 1000L};
+    }
+
+    private void requirePlatformOk(JSONObject root) throws ApiException {
+        int code = root.optInt("code", 0);
+        JSONObject data = root.optJSONObject("data");
+        int bizCode = data == null ? 0 : data.optInt("biz_code", 0);
+        if (code == 40002 || code == 40003 || bizCode == 40002 || bizCode == 40003) {
+            throw new ApiException(getString(R.string.usage_err_invalid_token));
+        }
+        if (code != 0 || bizCode != 0) {
+            throw new ApiException(getString(R.string.usage_err_generic));
+        }
+    }
+
+    private UsageData parseUsagePayloads(JSONObject amountRoot, JSONObject costRoot,
+                                         long startSeconds, long endSeconds) throws ApiException {
+        requirePlatformOk(amountRoot);
+        requirePlatformOk(costRoot);
+        try {
+            JSONObject amountData = amountRoot.getJSONObject("data");
+            JSONObject amountBiz = amountData.getJSONObject("biz_data");
+            JSONObject costData = costRoot.getJSONObject("data");
+            Object costBiz = costData.opt("biz_data");
+            JSONObject costBlock = pickCostBlock(costBiz);
+            if (costBlock == null) {
+                throw new ApiException(getString(R.string.usage_err_parse));
+            }
+            String currency = costBlock.optString("currency", "CNY").trim().toUpperCase(Locale.ROOT);
+            if (!CURRENCY_PATTERN.matcher(currency).matches()) {
+                currency = "CNY";
+            }
+            UsageData result = new UsageData(currency);
+
+            JSONArray series = amountBiz.optJSONArray("series");
+            if (series != null) {
+                for (int i = 0; i < series.length(); i++) {
+                    JSONObject one = series.optJSONObject(i);
+                    if (one == null) {
+                        continue;
+                    }
+                    ModelUsage model = model(result, usageModelName(one));
+                    JSONArray buckets = one.optJSONArray("buckets");
+                    if (buckets == null) {
+                        continue;
+                    }
+                    for (int j = 0; j < buckets.length(); j++) {
+                        JSONObject bucket = buckets.optJSONObject(j);
+                        if (bucket == null) {
+                            continue;
+                        }
+                        long time = bucket.optLong("time", -1L);
+                        if (time < startSeconds || time >= endSeconds) {
+                            continue;
+                        }
+                        JSONObject usage = bucket.optJSONObject("usage");
+                        if (usage == null) {
+                            continue;
+                        }
+                        long requests = parseUsageLong(usageScalar(usage.opt("REQUEST")));
+                        long cacheHit = parseUsageLong(usageScalar(usage.opt("PROMPT_CACHE_HIT_TOKEN")));
+                        long cacheMiss = parseUsageLong(usageScalar(usage.opt("PROMPT_CACHE_MISS_TOKEN")));
+                        String responseRaw = usageScalar(usage.opt("RESPONSE_TOKEN"));
+                        if (responseRaw == null) {
+                            responseRaw = usageScalar(usage.opt("COMPLETION_TOKEN"));
+                        }
+                        long responseTokens = parseUsageLong(responseRaw);
+                        long tokens = addCount(addCount(cacheHit, cacheMiss), responseTokens);
+                        model.requests = addCount(model.requests, requests);
+                        model.tokens = addCount(model.tokens, tokens);
+                        result.requests = addCount(result.requests, requests);
+                        result.tokens = addCount(result.tokens, tokens);
+                    }
+                }
+            }
+
+            JSONArray functionSeries = amountBiz.optJSONArray("function_series");
+            if (functionSeries != null) {
+                for (int i = 0; i < functionSeries.length(); i++) {
+                    JSONObject one = functionSeries.optJSONObject(i);
+                    if (one == null) {
+                        continue;
+                    }
+                    ModelUsage model = model(result, usageModelName(one));
+                    JSONArray buckets = one.optJSONArray("buckets");
+                    if (buckets == null) {
+                        continue;
+                    }
+                    for (int j = 0; j < buckets.length(); j++) {
+                        JSONObject bucket = buckets.optJSONObject(j);
+                        if (bucket == null) {
+                            continue;
+                        }
+                        long time = bucket.optLong("time", -1L);
+                        if (time < startSeconds || time >= endSeconds) {
+                            continue;
+                        }
+                        JSONObject usage = bucket.optJSONObject("usage");
+                        if (usage == null) {
+                            continue;
+                        }
+                        long calls = parseUsageLong(usageScalar(usage.opt("FUNCTION_CALL")));
+                        model.requests = addCount(model.requests, calls);
+                        result.requests = addCount(result.requests, calls);
+                    }
+                }
+            }
+
+            JSONArray costSeries = costBlock.optJSONArray("series");
+            if (costSeries != null) {
+                for (int i = 0; i < costSeries.length(); i++) {
+                    JSONObject one = costSeries.optJSONObject(i);
+                    if (one == null) {
+                        continue;
+                    }
+                    ModelUsage model = model(result, usageModelName(one));
+                    JSONArray buckets = one.optJSONArray("buckets");
+                    if (buckets == null) {
+                        continue;
+                    }
+                    for (int j = 0; j < buckets.length(); j++) {
+                        JSONObject bucket = buckets.optJSONObject(j);
+                        if (bucket == null) {
+                            continue;
+                        }
+                        long time = bucket.optLong("time", -1L);
+                        if (time < startSeconds || time >= endSeconds) {
+                            continue;
+                        }
+                        BigDecimal amount = parseUsageDecimal(usageScalar(bucket.opt("cost")));
+                        if (amount != null) {
+                            model.cost = model.cost.add(amount);
+                            result.cost = result.cost.add(amount);
+                        }
+                    }
+                }
+            }
+            return result;
+        } catch (JSONException e) {
+            throw new ApiException(getString(R.string.usage_err_parse));
+        }
+    }
+
+    private static JSONObject pickCostBlock(Object raw) {
+        JSONObject first = null;
+        JSONObject cny = null;
+        JSONObject usd = null;
+        if (raw instanceof JSONObject) {
+            return (JSONObject) raw;
+        }
+        if (raw instanceof JSONArray) {
+            JSONArray blocks = (JSONArray) raw;
+            for (int i = 0; i < blocks.length(); i++) {
+                JSONObject block = blocks.optJSONObject(i);
+                if (block == null) {
+                    continue;
+                }
+                if (first == null) {
+                    first = block;
+                }
+                String currency = block.optString("currency", "");
+                if ("CNY".equalsIgnoreCase(currency)) {
+                    cny = block;
+                } else if ("USD".equalsIgnoreCase(currency)) {
+                    usd = block;
+                }
+            }
+        }
+        return cny != null ? cny : (usd != null ? usd : first);
+    }
+
+    private static ModelUsage model(UsageData data, String name) {
+        ModelUsage model = data.models.get(name);
+        if (model == null) {
+            model = new ModelUsage(name);
+            data.models.put(name, model);
+        }
+        return model;
+    }
+
+    private static String usageModelName(JSONObject series) {
+        String name = series.optString("model", "").trim();
+        if (name.isEmpty()) {
+            name = series.optString("name", "").trim();
+        }
+        if (name.isEmpty()) {
+            name = "unknown";
+        }
+        if (name.length() > 64) {
+            name = name.substring(0, 64);
+        }
+        return name;
+    }
+
+    private static String usageScalar(Object value) {
+        if (value == null || value == JSONObject.NULL) {
+            return null;
+        }
+        if (value instanceof JSONObject) {
+            Object nested = ((JSONObject) value).opt("value");
+            if (nested == null || nested == JSONObject.NULL) {
+                return null;
+            }
+            return String.valueOf(nested);
+        }
+        return String.valueOf(value);
+    }
+
+    private static long parseUsageLong(String value) {
+        if (value == null) {
+            return 0L;
+        }
+        String trimmed = value.trim();
+        if (trimmed.isEmpty() || trimmed.length() > 20) {
+            return 0L;
+        }
+        try {
+            long parsed = Long.parseLong(trimmed);
+            return Math.max(0L, parsed);
+        } catch (NumberFormatException e) {
+            return 0L;
+        }
+    }
+
+    private static long addCount(long a, long b) {
+        if (b <= 0L) {
+            return a;
+        }
+        if (a > Long.MAX_VALUE - b) {
+            return Long.MAX_VALUE;
+        }
+        return a + b;
+    }
+
+    private static BigDecimal parseUsageDecimal(String value) {
+        if (value == null) {
+            return null;
+        }
+        String trimmed = value.trim();
+        if (trimmed.isEmpty() || trimmed.length() > 48
+                || !USAGE_AMOUNT_PATTERN.matcher(trimmed).matches()) {
+            return null;
+        }
+        try {
+            return new BigDecimal(trimmed);
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private static BigDecimal parseLifetimeCost(JSONObject summaryRoot) throws ApiException {
+        int code = summaryRoot.optInt("code", 0);
+        JSONObject data = summaryRoot.optJSONObject("data");
+        int bizCode = data == null ? 0 : data.optInt("biz_code", 0);
+        if (code != 0 || bizCode != 0) {
+            return null;
+        }
+        JSONObject biz = data == null ? null : data.optJSONObject("biz_data");
+        if (biz == null) {
+            return null;
+        }
+        JSONArray costs = biz.optJSONArray("monthly_costs");
+        if (costs == null) {
+            return null;
+        }
+        BigDecimal total = null;
+        for (int i = 0; i < costs.length(); i++) {
+            JSONObject item = costs.optJSONObject(i);
+            if (item == null) {
+                continue;
+            }
+            BigDecimal amount = parseUsageDecimal(usageScalar(item.opt("amount")));
+            if (amount != null) {
+                total = total == null ? amount : total.add(amount);
+            }
+        }
+        return total;
+    }
+
+    private static String formatUsageMoney(String currency, BigDecimal value) {
+        if (value == null) {
+            return "--";
+        }
+        try {
+            BigDecimal rounded = value.setScale(2, RoundingMode.HALF_UP);
+            if (rounded.abs().precision() > 30) {
+                return "--";
+            }
+            return symbolPrefix(currency) + rounded.toPlainString();
+        } catch (ArithmeticException e) {
+            return "--";
         }
     }
 
@@ -726,23 +1521,23 @@ public final class MainActivity extends Activity {
     // Local encrypted storage
     // ---------------------------------------------------------------------
 
-    private SecretKey existingSecretKey() throws Exception {
+    private SecretKey existingSecretKey(String alias) throws Exception {
         KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
         keyStore.load(null);
-        if (!keyStore.containsAlias(KEY_ALIAS)) {
+        if (!keyStore.containsAlias(alias)) {
             return null;
         }
-        return (SecretKey) keyStore.getKey(KEY_ALIAS, null);
+        return (SecretKey) keyStore.getKey(alias, null);
     }
 
-    private SecretKey getOrCreateSecretKey() throws Exception {
-        SecretKey existing = existingSecretKey();
+    private SecretKey getOrCreateSecretKey(String alias) throws Exception {
+        SecretKey existing = existingSecretKey(alias);
         if (existing != null) {
             return existing;
         }
         KeyGenerator generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore");
         KeyGenParameterSpec spec = new KeyGenParameterSpec.Builder(
-                KEY_ALIAS,
+                alias,
                 KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
                 .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
                 .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
@@ -753,8 +1548,8 @@ public final class MainActivity extends Activity {
         return generator.generateKey();
     }
 
-    private String encryptForStorage(String plaintext) throws Exception {
-        SecretKey key = getOrCreateSecretKey();
+    private String encryptForStorage(String alias, String plaintext) throws Exception {
+        SecretKey key = getOrCreateSecretKey(alias);
         Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
         cipher.init(Cipher.ENCRYPT_MODE, key);
         byte[] ciphertext = cipher.doFinal(plaintext.getBytes(StandardCharsets.UTF_8));
@@ -766,12 +1561,12 @@ public final class MainActivity extends Activity {
         return Base64.encodeToString(blob, Base64.NO_WRAP);
     }
 
-    private String decryptForStorage(String encoded) throws Exception {
+    private String decryptForStorage(String alias, String encoded) throws Exception {
         byte[] blob = Base64.decode(encoded, Base64.NO_WRAP);
         if (blob.length < 1 + 12 + 16 || blob[0] != 1) {
             throw new IllegalStateException("Invalid stored secret");
         }
-        SecretKey key = existingSecretKey();
+        SecretKey key = existingSecretKey(alias);
         if (key == null) {
             throw new IllegalStateException("Missing key");
         }
@@ -784,7 +1579,7 @@ public final class MainActivity extends Activity {
 
     private boolean saveSecret(String secret) {
         try {
-            String encoded = encryptForStorage(secret);
+            String encoded = encryptForStorage(KEY_ALIAS, secret);
             return getSharedPreferences(SECURE_PREFS, MODE_PRIVATE).edit()
                     .putString(SECURE_ENTRY, encoded).commit();
         } catch (Exception e) {
@@ -799,7 +1594,7 @@ public final class MainActivity extends Activity {
             return null;
         }
         try {
-            return decryptForStorage(encoded);
+            return decryptForStorage(KEY_ALIAS, encoded);
         } catch (KeyPermanentlyInvalidatedException | UnrecoverableKeyException e) {
             // The Keystore key cannot be recovered; remove the unusable alias/ciphertext.
             clearSecret();
@@ -817,11 +1612,51 @@ public final class MainActivity extends Activity {
 
     private void clearSecret() {
         getSharedPreferences(SECURE_PREFS, MODE_PRIVATE).edit().remove(SECURE_ENTRY).commit();
+        deleteKeyStoreEntry(KEY_ALIAS);
+    }
+
+    private boolean saveUsageToken(String token) {
+        try {
+            String encoded = encryptForStorage(USAGE_KEY_ALIAS, token);
+            return getSharedPreferences(SECURE_PREFS, MODE_PRIVATE).edit()
+                    .putString(USAGE_SECURE_ENTRY, encoded).commit();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private String loadUsageToken() {
+        SharedPreferences secure = getSharedPreferences(SECURE_PREFS, MODE_PRIVATE);
+        String encoded = secure.getString(USAGE_SECURE_ENTRY, null);
+        if (encoded == null) {
+            return null;
+        }
+        try {
+            return decryptForStorage(USAGE_KEY_ALIAS, encoded);
+        } catch (KeyPermanentlyInvalidatedException | UnrecoverableKeyException e) {
+            clearUsageToken();
+            return null;
+        } catch (IllegalArgumentException | IllegalStateException
+                 | AEADBadTagException | InvalidAlgorithmParameterException e) {
+            secure.edit().remove(USAGE_SECURE_ENTRY).commit();
+            return null;
+        } catch (Exception e) {
+            // Likely a transient Keystore failure; keep the token for a later retry.
+            return null;
+        }
+    }
+
+    private void clearUsageToken() {
+        getSharedPreferences(SECURE_PREFS, MODE_PRIVATE).edit().remove(USAGE_SECURE_ENTRY).commit();
+        deleteKeyStoreEntry(USAGE_KEY_ALIAS);
+    }
+
+    private void deleteKeyStoreEntry(String alias) {
         try {
             KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
             keyStore.load(null);
-            if (keyStore.containsAlias(KEY_ALIAS)) {
-                keyStore.deleteEntry(KEY_ALIAS);
+            if (keyStore.containsAlias(alias)) {
+                keyStore.deleteEntry(alias);
             }
         } catch (Exception ignored) {
             // Deleting the stored ciphertext above is enough to make the key unusable.

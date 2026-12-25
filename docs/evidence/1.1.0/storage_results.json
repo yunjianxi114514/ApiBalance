@@ -1,0 +1,77 @@
+[
+  {
+    "case": "corrupt_cache_payload",
+    "top": {
+      "tvAmount": "¥ --",
+      "tvStatus": "Not checked",
+      "tvDetail": "The API key is invalid or expired. Check it and try again.",
+      "tvUpdated": "Not checked yet"
+    },
+    "alive": true,
+    "cache_payload_left": false,
+    "cache_salt_left": false
+  },
+  {
+    "case": "corrupt_api_key_only",
+    "top": {
+      "tvAmount": "¥ --",
+      "tvStatus": "Not checked",
+      "tvDetail": "Save an API key to check your balance",
+      "tvUpdated": "Not checked yet"
+    },
+    "usage": {
+      "tvUsageCost": "¥ 1.68",
+      "tvUsageRequests": "1,234",
+      "tvUsageTokens": "5,678,901",
+      "tvUsageLifetime": "Lifetime spend ¥ 12.84",
+      "tvUsageStatus": null,
+      "tvUsageBreakdown": "deepseek-flash · 1,200 requests · 5,678,901 tokens\ntool-search · 30 requests\ntool-fetch · 4 requests"
+    },
+    "alive": true,
+    "api_key_entry_left": false,
+    "usage_token_entry_left": true,
+    "plaintext_present": false
+  },
+  {
+    "case": "corrupt_usage_token_only",
+    "top": {
+      "tvAmount": "¥ 88.88",
+      "tvStatus": "Available",
+      "tvDetail": "Topped up ¥ 80.00 · Granted ¥ 8.88",
+      "tvUpdated": "Updated Dec 25, 19:05"
+    },
+    "usage": {
+      "tvUsageCost": "--",
+      "tvUsageRequests": "--",
+      "tvUsageTokens": "--",
+      "tvUsageLifetime": null,
+      "tvUsageStatus": "Platform usage is not connected. Paste a platform token to load usage.",
+      "tvUsageBreakdown": null
+    },
+    "alive": true,
+    "api_key_entry_left": true,
+    "usage_token_entry_left": false
+  },
+  {
+    "case": "legacy_plaintext_cache_no_salt",
+    "top": {
+      "tvAmount": "¥ --",
+      "tvStatus": "Not checked",
+      "tvDetail": "The API key is invalid or expired. Check it and try again."
+    },
+    "alive": true,
+    "cache_payload_left": false
+  },
+  {
+    "case": "restore_and_recover",
+    "usage": {
+      "tvUsageCost": "¥ 1.68",
+      "tvUsageRequests": "1,234",
+      "tvUsageTokens": "5,678,901",
+      "tvUsageLifetime": "Lifetime spend ¥ 12.84",
+      "tvUsageStatus": null,
+      "tvUsageBreakdown": "deepseek-flash · 1,200 requests · 5,678,901 tokens\ntool-search · 30 requests\ntool-fetch · 4 requests"
+    },
+    "alive": true
+  }
+]

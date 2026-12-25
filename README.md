@@ -1,5 +1,7 @@
 # API 余额与用量
 
+简体中文 | [English](README.en.md)
+
 一个原生 Android 小工具：填入 DeepSeek API Key 查询余额；可选连接平台用量，查看与官网“用量信息”对应的消费金额、API 请求次数、Tokens 和按调用类型明细。支持中文 / English 一键切换。无第三方 SDK，只使用 Android framework。
 
 ![中文界面](screenshots/success.png)
